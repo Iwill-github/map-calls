@@ -1,11 +1,11 @@
 ---
 name: map-calls
-description: Trace source-level calls from a repository, module, or entry-point function and generate editable draw.io call graphs in the language of the user's request. Use for API-to-kernel paths, shared callees, recursion, and indirect dispatch. The diagrams support independently collapsible branches and tooltips with signatures and source locations.
+description: Trace source-level calls from a repository, module, or entry-point function and generate interactive .calls.json call graphs or optional draw.io files in the language of the user's request. Use for API-to-kernel paths, shared callees, recursion, and indirect dispatch. The diagrams support independently collapsible branches and tooltips with signatures and source locations.
 ---
 
 # map-calls
 
-Deliver an editable file that opens in draw.io. By default, use one page to show the in-repository functions reachable from the specified entry point. Give each function one node. Arrows follow actual calls or control flow confirmed in the source.
+Deliver a version 1 `.calls.json` file for the Map Calls VS Code extension. Generate draw.io XML when the developer requests that format. By default, use one page to show the in-repository functions reachable from the specified entry point. Give each function one node. Arrows follow actual calls or control flow confirmed in the source.
 
 ## Wait for required answers
 
@@ -18,7 +18,7 @@ At the start of the next turn, check whether the developer resolved every pendin
 - When invoked without arguments, ask for a repository path, module directory, or entry-point function. A path or function name alone is sufficient to start.
 - For a function name, find its definition in the current repository. Distinguish namespaces, overloads, template specializations, and build targets. For a module or repository path, use exported APIs, registration sites, and actual call sites to identify the entry point. If there is a single reasonable entry point, use it. Otherwise, ask the developer to choose from candidates listed with their full signatures, relative paths, and short descriptions.
 - A module path limits the entry-point search. Use the version-control root as the tracing boundary and follow calls across modules in that repository. For a project without version-control metadata, use the supplied repository root. Ask for the root if the developer supplied only a module path and the root cannot be determined.
-- If the developer has not specified an output path, ask at startup whether to use the default directory under the repository root at `<project>/codex/reports/`. Show the absolute path and accept a custom directory or a full `.drawio` file path. Combine this question with entry-point selection when both are needed.
+- If the developer has not specified an output path, ask at startup whether to use the default directory under the repository root at `<project>/codex/reports/`. Show the absolute path and accept a custom directory or a full `.calls.json` or `.drawio` file path. Combine this question with entry-point selection when both are needed.
 - Use a supplied output path directly. Resolve relative paths from the repository root.
 - Optional settings include maximum tracing depth, initial expansion depth, and branches to collapse by function or module. The entry point is at depth zero and each call adds one level. By default, trace all reachable in-repository levels and show through depth two initially. An explicit collapse setting takes precedence for that branch's initial visibility. Match module selections against repository-relative directories and collapse the branch roots where calls enter the module.
 
@@ -29,7 +29,17 @@ At the start of the next turn, check whether the developer resolved every pendin
 3. For function pointers, virtual calls, template dispatch, and registries, connect the call site to the assignment or construction, registration, selection condition, and target definition. Draw an edge for each evidenced target and record the condition that selects it. When the target set may be incomplete, add a dashed branch with a localized label indicating an unresolved target. If only the call expression is known, use it as the endpoint and mark the dashed edge as unresolved. Record the call site and explain why the target could not be determined.
 4. For each function, record its display name, full signature, parameter types and meanings, purpose, repository-relative path, and definition line number. Use declaration comments and the implementation to establish parameter meanings. State the basis of any inference and flag meanings you could not confirm. Record definition locations for inline functions and template kernels too.
 
-## Generate the draw.io file
+## Generate the interactive graph
+
+For directory outputs use `<entry-point>.calls.json`. Use the language of the request for descriptions, diagram notes and human-readable edge labels. Preserve signatures, expressions, paths and parameter names. The version 1 document has the following fields. See [the grid example](demo/grid.calls.json) for a complete instance.
+
+- Set `version` to 1, `title` to the graph title, and `entry` to the entry node ID.
+- Each item in `nodes` has a unique stable string `id`, `name`, `kind` and `description`. Use one node per resolved definition and specialization. A `function` also has the full `signature`, ordered `parameters` (objects with `name` and `description`) and `source` (repository-relative POSIX `path` and one-based `line`). Record the type in the signature. Use an empty array for no parameters. Use `decision`, `note` or `unresolved` for other nodes. Include their source when known.
+- Each item in `edges` specifies `from`, `to`, and `kind` (`call`, `flow`, `indirect`, `recursion` or `unresolved`). Include call or control locations in `sites`, using the same path and line structure. Use `label` for short conditions and `evidence` for assignment, selection and dispatch details. Group repeated calls with the same endpoints and condition, retaining all distinct sites. Keep self-loops and mutual recursion. Place an unresolved endpoint or an explanatory note on a reachable branch.
+- Set `collapsed` to the IDs of branch roots whose outgoing edges should start hidden. Compute depth using source calls; auxiliary decision nodes do not add a call level. Keep independent branches and all incoming edges to a shared target. Confirm that the initial visible graph matches the requested depth.
+- Keep the graph inside the source repository, opened as a VS Code workspace folder, for repository-relative navigation. Validate IDs, references, every source location and indirect-call conditions. Check both initial and fully expanded views. When regenerating an existing graph preserve edited descriptions and parameter explanations for matching definitions unless regeneration of those fields was requested.
+
+## Generate the optional draw.io file
 
 Match the language of the user's diagram request. Use Chinese for a Chinese request and English for an English request. Follow an explicitly requested diagram language when provided. Infer the language from the request's natural-language wording. If a follow-up supplies only a function name or path, keep the language of the original request.
 
@@ -49,7 +59,7 @@ Use the [editable sample](assets/shared-kernel.drawio) for formatting, decision 
 - **Pagination** is reserved for large branches that still crowd the main path after expanding the canvas and can be split at a few boundaries. Keep the unique entry node and its call edges on the main page. Add `link="data:page/id,<page-id>"` to the entry `object` to open the detail page. Add a link back to the main page on the detail page. Use linked navigation markers for cross-page calls. Point each marker to the page containing the unique definition and record the caller, target, and call site in its tooltip. Keep drawn edges within a page.
 - When the output path is a directory, create it as needed and name the file `<entry-point>.calls.drawio`. Use the supplied filename for a full output path. Preserve existing hand-edited drawings.
 
-## Verify the deliverable
+## Verify a draw.io deliverable
 
 - Parse the actual output XML and check page IDs, parent-child relationships, edge endpoints, and page links. Compare edge directions, the incoming edges of shared functions, and the conditions and targets of each decision branch against the source.
 - Check that generated diagram text uses the chosen language. Spot-check tooltips for the declaration, section order, and one parameter per line. Check node fill and font size.

@@ -1,0 +1,424 @@
+{
+  "version": 1,
+  "title": "Signal pipeline",
+  "entry": "api",
+  "collapsed": [
+    "update"
+  ],
+  "nodes": [
+    {
+      "id": "api",
+      "kind": "function",
+      "name": "analyzeSignal",
+      "signature": "SignalStats analyzeSignal(SignalView input, FilterMode mode)",
+      "description": "滤波后统计样本数、均值和峰值幅度。",
+      "parameters": [
+        {
+          "name": "input",
+          "description": "输入信号视图，包含缓冲区指针和样本数。"
+        },
+        {
+          "name": "mode",
+          "description": "指定要使用的滤波模式。"
+        }
+      ],
+      "source": {
+        "path": "demo/signal_pipeline.cc",
+        "line": 93
+      }
+    },
+    {
+      "id": "choose",
+      "kind": "function",
+      "name": "selectFilter",
+      "signature": "Filter selectFilter(FilterMode mode)",
+      "description": "在 FilterMode::firstDifference 模式下选择一阶差分，其余情况选择移动平均。",
+      "parameters": [
+        {
+          "name": "mode",
+          "description": "指定要使用的滤波模式。"
+        }
+      ],
+      "source": {
+        "path": "demo/signal_pipeline.cc",
+        "line": 50
+      }
+    },
+    {
+      "id": "loop",
+      "kind": "function",
+      "name": "summarizeSignal",
+      "signature": "SignalStats summarizeSignal(SignalView input, Filter filter)",
+      "description": "逐样本调用已选滤波函数并计算统计量。",
+      "parameters": [
+        {
+          "name": "input",
+          "description": "输入信号视图，包含缓冲区指针和样本数。"
+        },
+        {
+          "name": "filter",
+          "description": "逐样本调用的滤波函数指针。"
+        }
+      ],
+      "source": {
+        "path": "demo/signal_pipeline.cc",
+        "line": 80
+      }
+    },
+    {
+      "id": "average",
+      "kind": "function",
+      "name": "movingAverage",
+      "signature": "float movingAverage(SignalView input, std::size_t index)",
+      "description": "计算当前样本与前两个样本的均值。在信号起点复用首样本。",
+      "parameters": [
+        {
+          "name": "input",
+          "description": "输入信号视图，包含缓冲区指针和样本数。"
+        },
+        {
+          "name": "index",
+          "description": "从零开始的样本下标。"
+        }
+      ],
+      "source": {
+        "path": "demo/signal_pipeline.cc",
+        "line": 38
+      }
+    },
+    {
+      "id": "window",
+      "kind": "function",
+      "name": "averageWindow",
+      "signature": "float averageWindow(float first, float middle, float last)",
+      "description": "计算三个样本的算术平均值。",
+      "parameters": [
+        {
+          "name": "first",
+          "description": "窗口中最早的样本。"
+        },
+        {
+          "name": "middle",
+          "description": "窗口中间的样本。"
+        },
+        {
+          "name": "last",
+          "description": "窗口中的当前样本。"
+        }
+      ],
+      "source": {
+        "path": "demo/signal_pipeline.cc",
+        "line": 33
+      }
+    },
+    {
+      "id": "difference",
+      "kind": "function",
+      "name": "firstDifference",
+      "signature": "float firstDifference(SignalView input, std::size_t index)",
+      "description": "用当前样本减去前一个样本。",
+      "parameters": [
+        {
+          "name": "input",
+          "description": "输入信号视图，包含缓冲区指针和样本数。"
+        },
+        {
+          "name": "index",
+          "description": "从零开始的样本下标。"
+        }
+      ],
+      "source": {
+        "path": "demo/signal_pipeline.cc",
+        "line": 45
+      }
+    },
+    {
+      "id": "previous",
+      "kind": "function",
+      "name": "previousIndex",
+      "signature": "std::size_t previousIndex(std::size_t index)",
+      "description": "返回前一个下标，并限制下标不小于零。",
+      "parameters": [
+        {
+          "name": "index",
+          "description": "从零开始的样本下标。"
+        }
+      ],
+      "source": {
+        "path": "demo/signal_pipeline.cc",
+        "line": 20
+      }
+    },
+    {
+      "id": "read",
+      "kind": "function",
+      "name": "sampleAt",
+      "signature": "float sampleAt(SignalView input, std::size_t index)",
+      "description": "读取指定下标处的样本。",
+      "parameters": [
+        {
+          "name": "input",
+          "description": "输入信号视图，包含缓冲区指针和样本数。"
+        },
+        {
+          "name": "index",
+          "description": "从零开始的样本下标。"
+        }
+      ],
+      "source": {
+        "path": "demo/signal_pipeline.cc",
+        "line": 28
+      }
+    },
+    {
+      "id": "update",
+      "kind": "function",
+      "name": "updateStats",
+      "signature": "void updateStats(SignalStats& stats, float sample)",
+      "description": "将样本计入均值累加值，并更新峰值幅度。",
+      "parameters": [
+        {
+          "name": "stats",
+          "description": "已累计的信号统计量，通过引用更新。"
+        },
+        {
+          "name": "sample",
+          "description": "滤波后的样本值。"
+        }
+      ],
+      "source": {
+        "path": "demo/signal_pipeline.cc",
+        "line": 74
+      }
+    },
+    {
+      "id": "peak",
+      "kind": "function",
+      "name": "trackPeak",
+      "signature": "void trackPeak(float& peak, float sample)",
+      "description": "当样本幅度更大时更新峰值。",
+      "parameters": [
+        {
+          "name": "peak",
+          "description": "截至当前的峰值幅度，通过引用更新。"
+        },
+        {
+          "name": "sample",
+          "description": "滤波后的样本值。"
+        }
+      ],
+      "source": {
+        "path": "demo/signal_pipeline.cc",
+        "line": 66
+      }
+    },
+    {
+      "id": "magnitude",
+      "kind": "function",
+      "name": "sampleMagnitude",
+      "signature": "float sampleMagnitude(float sample)",
+      "description": "计算滤波样本的绝对值。",
+      "parameters": [
+        {
+          "name": "sample",
+          "description": "滤波后的样本值。"
+        }
+      ],
+      "source": {
+        "path": "demo/signal_pipeline.cc",
+        "line": 58
+      }
+    },
+    {
+      "id": "guard",
+      "name": "input.samples == nullptr || input.count == 0",
+      "kind": "decision",
+      "description": "空输入提前返回。",
+      "source": {
+        "path": "demo/signal_pipeline.cc",
+        "line": 95
+      }
+    },
+    {
+      "id": "empty",
+      "name": "return {}",
+      "kind": "note",
+      "description": "返回零初始化的统计结果。",
+      "source": {
+        "path": "demo/signal_pipeline.cc",
+        "line": 96
+      }
+    }
+  ],
+  "edges": [
+    {
+      "to": "guard",
+      "kind": "flow",
+      "sites": [
+        {
+          "path": "demo/signal_pipeline.cc",
+          "line": 95
+        }
+      ],
+      "from": "api"
+    },
+    {
+      "to": "empty",
+      "kind": "flow",
+      "sites": [
+        {
+          "path": "demo/signal_pipeline.cc",
+          "line": 96
+        }
+      ],
+      "from": "guard",
+      "label": "true"
+    },
+    {
+      "to": "choose",
+      "kind": "call",
+      "sites": [
+        {
+          "path": "demo/signal_pipeline.cc",
+          "line": 98
+        }
+      ],
+      "from": "guard",
+      "label": "false"
+    },
+    {
+      "to": "loop",
+      "kind": "call",
+      "sites": [
+        {
+          "path": "demo/signal_pipeline.cc",
+          "line": 99
+        }
+      ],
+      "from": "guard",
+      "label": "false"
+    },
+    {
+      "to": "average",
+      "kind": "indirect",
+      "sites": [
+        {
+          "path": "demo/signal_pipeline.cc",
+          "line": 84
+        }
+      ],
+      "from": "loop",
+      "label": "movingAverage",
+      "evidence": "selectFilter 在第 55 行返回 movingAverage，第 98–99 行传入 filter。"
+    },
+    {
+      "to": "difference",
+      "kind": "indirect",
+      "sites": [
+        {
+          "path": "demo/signal_pipeline.cc",
+          "line": 84
+        }
+      ],
+      "from": "loop",
+      "label": "firstDifference",
+      "evidence": "selectFilter 在第 52–53 行按 mode 选择 firstDifference，第 98–99 行传入 filter。"
+    },
+    {
+      "to": "update",
+      "kind": "call",
+      "sites": [
+        {
+          "path": "demo/signal_pipeline.cc",
+          "line": 84
+        }
+      ],
+      "from": "loop"
+    },
+    {
+      "to": "previous",
+      "kind": "call",
+      "sites": [
+        {
+          "path": "demo/signal_pipeline.cc",
+          "line": 40
+        },
+        {
+          "path": "demo/signal_pipeline.cc",
+          "line": 41
+        }
+      ],
+      "from": "average"
+    },
+    {
+      "to": "read",
+      "kind": "call",
+      "sites": [
+        {
+          "path": "demo/signal_pipeline.cc",
+          "line": 41
+        },
+        {
+          "path": "demo/signal_pipeline.cc",
+          "line": 42
+        }
+      ],
+      "from": "average"
+    },
+    {
+      "to": "window",
+      "kind": "call",
+      "sites": [
+        {
+          "path": "demo/signal_pipeline.cc",
+          "line": 41
+        }
+      ],
+      "from": "average"
+    },
+    {
+      "to": "read",
+      "kind": "call",
+      "sites": [
+        {
+          "path": "demo/signal_pipeline.cc",
+          "line": 47
+        }
+      ],
+      "from": "difference"
+    },
+    {
+      "to": "previous",
+      "kind": "call",
+      "sites": [
+        {
+          "path": "demo/signal_pipeline.cc",
+          "line": 47
+        }
+      ],
+      "from": "difference"
+    },
+    {
+      "to": "peak",
+      "kind": "call",
+      "sites": [
+        {
+          "path": "demo/signal_pipeline.cc",
+          "line": 77
+        }
+      ],
+      "from": "update"
+    },
+    {
+      "to": "magnitude",
+      "kind": "call",
+      "sites": [
+        {
+          "path": "demo/signal_pipeline.cc",
+          "line": 68
+        }
+      ],
+      "from": "peak"
+    }
+  ]
+}

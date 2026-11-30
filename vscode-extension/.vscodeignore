@@ -1,0 +1,9 @@
+test/**
+node_modules/elkjs/lib/elk-worker*
+node_modules/elkjs/lib/elk-api*
+node_modules/elkjs/lib/main*
+node_modules/elkjs/lib/*.d.ts
+node_modules/jsonc-parser/lib/esm/**
+node_modules/**/*.map
+**/*.vsix
+package-lock.json

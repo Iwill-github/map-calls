@@ -1,0 +1,343 @@
+{
+  "version": 1,
+  "title": "Grid reduction",
+  "entry": "api",
+  "collapsed": [
+    "col"
+  ],
+  "nodes": [
+    {
+      "id": "api",
+      "kind": "function",
+      "name": "sumGrid",
+      "signature": "unsigned sumGrid(const unsigned* values, bool byRow)",
+      "description": "对第二行或第二列求和。",
+      "parameters": [
+        {
+          "name": "values",
+          "description": "按行优先存储的 2×2 网格。"
+        },
+        {
+          "name": "byRow",
+          "description": "为 true 时选择第二行，为 false 时选择第二列。"
+        }
+      ],
+      "source": {
+        "path": "demo/grid.cc",
+        "line": 57
+      }
+    },
+    {
+      "id": "row",
+      "kind": "function",
+      "name": "sumRow",
+      "signature": "unsigned sumRow(const unsigned* values)",
+      "description": "对第二行的相邻元素求和。",
+      "parameters": [
+        {
+          "name": "values",
+          "description": "按行优先存储的 2×2 网格。"
+        }
+      ],
+      "source": {
+        "path": "demo/grid.cc",
+        "line": 43
+      }
+    },
+    {
+      "id": "col",
+      "kind": "function",
+      "name": "sumColumn",
+      "signature": "unsigned sumColumn(const unsigned* values)",
+      "description": "以两个元素为步长对第二列求和。",
+      "parameters": [
+        {
+          "name": "values",
+          "description": "按行优先存储的 2×2 网格。"
+        }
+      ],
+      "source": {
+        "path": "demo/grid.cc",
+        "line": 48
+      }
+    },
+    {
+      "id": "pr",
+      "kind": "function",
+      "name": "secondRow",
+      "signature": "const unsigned* secondRow(const unsigned* values)",
+      "description": "返回指向第二行第一个元素的指针。",
+      "parameters": [
+        {
+          "name": "values",
+          "description": "按行优先存储的 2×2 网格。"
+        }
+      ],
+      "source": {
+        "path": "demo/grid.cc",
+        "line": 9
+      }
+    },
+    {
+      "id": "pc",
+      "kind": "function",
+      "name": "makeColumnView",
+      "signature": "ColumnView makeColumnView(const unsigned* values, unsigned rows, unsigned columns, unsigned column)",
+      "description": "构建列视图，记录首元素地址、行数和步长。",
+      "parameters": [
+        {
+          "name": "values",
+          "description": "按行优先存储的网格。"
+        },
+        {
+          "name": "rows",
+          "description": "网格的行数。"
+        },
+        {
+          "name": "columns",
+          "description": "网格的列数。"
+        },
+        {
+          "name": "column",
+          "description": "从 0 开始的列号。"
+        }
+      ],
+      "source": {
+        "path": "demo/grid.cc",
+        "line": 24
+      }
+    },
+    {
+      "id": "kernel",
+      "kind": "function",
+      "name": "sumRange",
+      "signature": "unsigned sumRange(const unsigned* values, unsigned count, unsigned stride)",
+      "description": "读取当前元素，在 count 大于 1 时递归计算剩余元素的和。",
+      "parameters": [
+        {
+          "name": "values",
+          "description": "指向待求和的第一个元素。"
+        },
+        {
+          "name": "count",
+          "description": "剩余元素的个数。"
+        },
+        {
+          "name": "stride",
+          "description": "相邻两个待求和元素的下标差。"
+        }
+      ],
+      "source": {
+        "path": "demo/grid.cc",
+        "line": 34
+      }
+    },
+    {
+      "id": "element",
+      "kind": "function",
+      "name": "gridElement",
+      "signature": "const unsigned* gridElement(const unsigned* values, unsigned row, unsigned column, unsigned columns)",
+      "description": "返回网格中指定元素的地址。",
+      "parameters": [
+        {
+          "name": "values",
+          "description": "按行优先存储的网格。"
+        },
+        {
+          "name": "row",
+          "description": "从 0 开始的行号。"
+        },
+        {
+          "name": "column",
+          "description": "从 0 开始的列号。"
+        },
+        {
+          "name": "columns",
+          "description": "网格的列数。"
+        }
+      ],
+      "source": {
+        "path": "demo/grid.cc",
+        "line": 19
+      }
+    },
+    {
+      "id": "offset",
+      "kind": "function",
+      "name": "elementOffset",
+      "signature": "unsigned elementOffset(unsigned row, unsigned column, unsigned columns)",
+      "description": "计算元素在行优先布局中的偏移。",
+      "parameters": [
+        {
+          "name": "row",
+          "description": "从 0 开始的行号。"
+        },
+        {
+          "name": "column",
+          "description": "从 0 开始的列号。"
+        },
+        {
+          "name": "columns",
+          "description": "网格的列数。"
+        }
+      ],
+      "source": {
+        "path": "demo/grid.cc",
+        "line": 14
+      }
+    },
+    {
+      "id": "bf",
+      "kind": "function",
+      "name": "readValue",
+      "signature": "unsigned readValue(const unsigned* values)",
+      "description": "读取当前元素。",
+      "parameters": [
+        {
+          "name": "values",
+          "description": "指向待读取的元素。"
+        }
+      ],
+      "source": {
+        "path": "demo/grid.cc",
+        "line": 29
+      }
+    },
+    {
+      "id": "axis",
+      "name": "byRow",
+      "kind": "decision",
+      "description": "sumGrid 根据 byRow 选择行或列。",
+      "source": {
+        "path": "demo/grid.cc",
+        "line": 59
+      }
+    }
+  ],
+  "edges": [
+    {
+      "to": "axis",
+      "kind": "flow",
+      "sites": [
+        {
+          "path": "demo/grid.cc",
+          "line": 59
+        }
+      ],
+      "from": "api"
+    },
+    {
+      "to": "row",
+      "kind": "call",
+      "sites": [
+        {
+          "path": "demo/grid.cc",
+          "line": 60
+        }
+      ],
+      "from": "axis",
+      "label": "true"
+    },
+    {
+      "to": "col",
+      "kind": "call",
+      "sites": [
+        {
+          "path": "demo/grid.cc",
+          "line": 62
+        }
+      ],
+      "from": "axis",
+      "label": "false"
+    },
+    {
+      "to": "pr",
+      "kind": "call",
+      "sites": [
+        {
+          "path": "demo/grid.cc",
+          "line": 45
+        }
+      ],
+      "from": "row"
+    },
+    {
+      "to": "kernel",
+      "kind": "call",
+      "sites": [
+        {
+          "path": "demo/grid.cc",
+          "line": 45
+        }
+      ],
+      "from": "row"
+    },
+    {
+      "to": "pc",
+      "kind": "call",
+      "sites": [
+        {
+          "path": "demo/grid.cc",
+          "line": 50
+        }
+      ],
+      "from": "col"
+    },
+    {
+      "to": "kernel",
+      "kind": "call",
+      "sites": [
+        {
+          "path": "demo/grid.cc",
+          "line": 51
+        }
+      ],
+      "from": "col"
+    },
+    {
+      "to": "element",
+      "kind": "call",
+      "sites": [
+        {
+          "path": "demo/grid.cc",
+          "line": 26
+        }
+      ],
+      "from": "pc"
+    },
+    {
+      "to": "offset",
+      "kind": "call",
+      "sites": [
+        {
+          "path": "demo/grid.cc",
+          "line": 21
+        }
+      ],
+      "from": "element"
+    },
+    {
+      "to": "bf",
+      "kind": "call",
+      "sites": [
+        {
+          "path": "demo/grid.cc",
+          "line": 36
+        }
+      ],
+      "from": "kernel"
+    },
+    {
+      "to": "kernel",
+      "kind": "recursion",
+      "sites": [
+        {
+          "path": "demo/grid.cc",
+          "line": 40
+        }
+      ],
+      "from": "kernel",
+      "label": "count != 1"
+    }
+  ]
+}
