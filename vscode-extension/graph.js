@@ -8,6 +8,8 @@ function definitionUri(uriApi, graphUri, folderUri, source, sourceBase) {
   const base =
     (sourceBase === "graph" ? undefined : folderUri) ??
     graphUri.with({ path: require("node:path").posix.dirname(graphUri.path) });
+  if (source.path.startsWith("/")) return base.with({ path: source.path });
+  if (/^[A-Za-z]:\//.test(source.path)) return base.with({ path: "/" + source.path });
   return uriApi.joinPath(base, source.path);
 }
 
@@ -19,10 +21,12 @@ function checkLocation(source) {
   expect(
     source &&
       typeof source.path === "string" &&
-      source.path.length &&
-      !/^(\/|[a-z]:)|\\|[\0\r\n]/i.test(source.path) &&
-      !source.path.split("/").some((p) => p === ".." || p === "." || !p),
-    "Source paths must be relative to the workspace folder.",
+      !/[\\\0\r\n]/.test(source.path) &&
+      !/^[A-Za-z]:(?!\/)/.test(source.path) &&
+      source.path.replace(/^(?:[A-Za-z]:)?\//, "").split("/").every(
+        part => part && part !== "." && part !== "..",
+      ),
+    "Expected an absolute or workspace-relative source file path using forward slashes.",
   );
   expect(
     Number.isSafeInteger(source.line) && source.line > 0,

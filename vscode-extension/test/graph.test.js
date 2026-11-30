@@ -22,9 +22,10 @@ for (const file of fixtures) {
         ...graph.nodes.map((n) => n.source),
         ...graph.edges.flatMap((e) => e.sites),
       ].filter(Boolean)) {
+        if (file !== process.env.MAP_CALLS_FFT) assert.equal(loc.path, path.basename(file, ".mapcalls") + ".cc");
         assert.ok(
           fs
-            .readFileSync(path.join(sourceRoot, loc.path), "utf8")
+            .readFileSync(path.resolve(sourceRoot, loc.path), "utf8")
             .split("\n")
             [loc.line - 1]?.trim(),
           loc.path + ":" + loc.line,
@@ -81,7 +82,7 @@ test("edits touch only the chosen JSON strings and preserve extension fields", (
     api.parameters.map((p) => p.description),
     ["grid", "axis"],
   );
-  for (const invalid of ["../grid.cc", "/tmp/grid.cc", "C:/grid.cc"]) {
+  for (const invalid of ["../grid.cc", "C:grid.cc", "//server/grid.cc", "/tmp/../grid.cc", "/tmp/", "file:///grid.cc"]) {
     api.source.path = invalid;
     assert.throws(
       () =>
@@ -110,6 +111,14 @@ test("definition URI preserves the workspace scheme and authority", () => {
     URI.parse("vscode-remote://ssh-remote+compute/home/dev/project"),
   ]) {
     const graph = Utils.joinPath(root, "reports", "fft.mapcalls");
+    const absolute = root.path.startsWith("/c:") ? "D:/src/fft kernel.cc" : "/src/fft kernel.cc";
+    const expectedPath = absolute.startsWith("/") ? absolute : "/" + absolute;
+    for (const folder of [root, undefined]) {
+      const target = definitionUri(Utils, graph, folder, { ...source, path: absolute });
+      assert.equal(target.scheme, graph.scheme);
+      assert.equal(target.authority, graph.authority);
+      assert.equal(target.path, expectedPath);
+    }
     const adjacent = definitionUri(Utils, graph, root, { path: "fft.cc", line: 1 }, "graph");
     assert.equal(adjacent.toString(), Utils.joinPath(root, "reports", "fft.cc").toString());
     const dest = definitionUri(Utils, graph, root, source);
