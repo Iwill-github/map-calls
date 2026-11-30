@@ -8,6 +8,12 @@
 <img src="assets/mit-license-badge.png" alt="MIT License" width="90" />
 </p>
 
+<div align="center">
+
+**English** · [简体中文](README.zh-CN.md)
+
+</div>
+
 [Examples](#examples) · [Install](#install) · [Quick start](#quick-start)
 
 The Codex skill traces calls from source into a `.calls.json` document. The Map Calls VS Code extension lays it out, edits function notes and opens definitions beside the graph. Shared callees appear once and recursive edges point back to their targets.

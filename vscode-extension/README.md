@@ -1,5 +1,11 @@
 # Map Calls
 
+<div align="center">
+
+**English** · [简体中文](https://github.com/Iwill-github/map-calls/blob/main/vscode-extension/README.zh-CN.md)
+
+</div>
+
 Open a `.calls.json` file in VS Code to explore the calls from a source entry point. Open the containing source repository as a workspace folder so definition paths resolve on the correct local, WSL or Remote SSH filesystem.
 
 Click **− / +** on a node to fold its descendants. Right-click a node to open its properties on the node. Right-click the panel or the same node again to close it. Double-click the node or its properties to edit descriptions and save them to the graph. Ctrl-click the node to open the source beside the graph. Drag the background to pan or use **Fit** to frame the visible graph. **Export .drawio** saves the full graph as an editable drawing.
