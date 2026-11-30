@@ -52,7 +52,7 @@ async function run() {
       delay(3100),
     ]);
     if (await trust.isVisible()) await trust.click();
-    if (!(await fileItem("grid.calls.json").isVisible())) await folder.click();
+    if (!(await fileItem("grid.mapcalls").isVisible())) await folder.click();
     async function open(name, title) {
       await fileItem(name).dblclick();
       return waitFor(async () => {
@@ -89,7 +89,7 @@ async function run() {
         exclusive: "window",
       },
     ]) {
-      const filename = demo.name + ".calls.json",
+      const filename = demo.name + ".mapcalls",
         file = path.join(workspace, "demo", filename);
       let frame = await open(filename, demo.title);
       const node = (id) => frame.locator('.node[data-id="' + id + '"]');

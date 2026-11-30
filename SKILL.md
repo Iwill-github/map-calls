@@ -1,11 +1,11 @@
 ---
 name: map-calls
-description: Trace source-level calls from a repository, module, or entry-point function and generate interactive .calls.json call graphs in the language of the user's request. Use for API-to-kernel paths, shared callees, recursion, and indirect dispatch. The diagrams support independently collapsible branches and editable properties with signatures and source locations.
+description: Trace source-level calls from a repository, module, or entry-point function and generate interactive .mapcalls call graphs in the language of the user's request. Use for API-to-kernel paths, shared callees, recursion, and indirect dispatch. The diagrams support independently collapsible branches and editable properties with signatures and source locations.
 ---
 
 # map-calls
 
-Deliver a version 1 `.calls.json` file for the Map Calls VS Code extension. Trace the in-repository functions reachable from the specified entry point. Give each function one node. Arrows follow actual calls or control flow confirmed in the source.
+Deliver a version 1 JSON document with the `.mapcalls` extension for the Map Calls VS Code extension. Trace the in-repository functions reachable from the specified entry point. Give each function one node. Arrows follow actual calls or control flow confirmed in the source.
 
 ## Wait for required answers
 
@@ -18,7 +18,7 @@ At the start of the next turn, check whether the developer resolved every pendin
 - When invoked without arguments, ask for a repository path, module directory, or entry-point function. A path or function name alone is sufficient to start.
 - For a function name, find its definition in the current repository. Distinguish namespaces, overloads, template specializations, and build targets. For a module or repository path, use exported APIs, registration sites, and actual call sites to identify the entry point. If there is a single reasonable entry point, use it. Otherwise, ask the developer to choose from candidates listed with their full signatures, relative paths, and short descriptions.
 - A module path limits the entry-point search. Use the version-control root as the tracing boundary and follow calls across modules in that repository. For a project without version-control metadata, use the supplied repository root. Ask for the root if the developer supplied only a module path and the root cannot be determined.
-- If the developer has not specified an output path, ask at startup whether to use the default directory under the repository root at `<project>/codex/reports/`. Show the absolute path and accept a custom directory or a full `.calls.json` file path. Combine this question with entry-point selection when both are needed.
+- If the developer has not specified an output path, ask at startup whether to use the default directory under the repository root at `<project>/codex/reports/`. Show the absolute path and accept a custom directory or a full `.mapcalls` file path. Combine this question with entry-point selection when both are needed.
 - Use a supplied output path directly. Resolve relative paths from the repository root.
 - Optional settings include maximum tracing depth, initial expansion depth, and branches to collapse by function or module. The entry point is at depth zero and each call adds one level. By default, trace all reachable in-repository levels and show through depth two initially. An explicit collapse setting takes precedence for that branch's initial visibility. Match module selections against repository-relative directories and collapse the branch roots where calls enter the module.
 
@@ -31,7 +31,7 @@ At the start of the next turn, check whether the developer resolved every pendin
 
 ## Generate the interactive graph
 
-For directory outputs use `<entry-point>.calls.json`. Use the language of the request for descriptions, diagram notes and human-readable edge labels. Preserve signatures, expressions, paths and parameter names. The version 1 document has the following fields. See [the grid example](demo/grid.calls.json) for a complete instance.
+When updating an existing `.calls.json` graph, keep its filename unless a rename is requested. For directory outputs use `<entry-point>.mapcalls`. Use the language of the request for descriptions, diagram notes and human-readable edge labels. Preserve signatures, expressions, paths and parameter names. The version 1 document has the following fields. See [the grid example](demo/grid.mapcalls) for a complete instance.
 
 - Set `version` to 1, `title` to the graph title, and `entry` to the entry node ID.
 - Each item in `nodes` has a unique stable string `id`, `name`, `kind` and `description`. Use one node per resolved definition and specialization. A `function` also has the full `signature`, ordered `parameters` (objects with `name` and `description`) and `source` (repository-relative POSIX `path` and one-based `line`). Record the type in the signature. Use an empty array for no parameters. Use `decision`, `note` or `unresolved` for other nodes. Include their source when known.

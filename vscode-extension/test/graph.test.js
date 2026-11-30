@@ -3,10 +3,10 @@ const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const { parseGraph, propertyEdits, layout, drawio } = require("../graph");
+const { parseGraph, propertyEdits, layout } = require("../graph");
 const root = path.join(__dirname, "../..");
 const fixtures = ["grid", "signal_pipeline"].map((name) =>
-  path.join(root, "demo", name + ".calls.json"),
+  path.join(root, "demo", name + ".mapcalls"),
 );
 if (process.env.MAP_CALLS_FFT) fixtures.push(process.env.MAP_CALLS_FFT);
 
@@ -62,9 +62,6 @@ for (const file of fixtures) {
           });
         });
       });
-      const xml = drawio(graph, scene);
-      assert.equal((xml.match(/vertex="1"/g) || []).length, graph.nodes.length);
-      assert.equal((xml.match(/edge="1"/g) || []).length, graph.edges.length);
     },
   );
 }
@@ -112,7 +109,7 @@ test("definition URI preserves the workspace scheme and authority", () => {
     URI.parse("vscode-remote://wsl+Ubuntu/home/dev/project"),
     URI.parse("vscode-remote://ssh-remote+compute/home/dev/project"),
   ]) {
-    const graph = Utils.joinPath(root, "reports", "fft.calls.json");
+    const graph = Utils.joinPath(root, "reports", "fft.mapcalls");
     const dest = definitionUri(Utils, graph, root, source);
     assert.equal(dest.scheme, root.scheme);
     assert.equal(dest.authority, root.authority);

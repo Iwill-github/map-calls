@@ -7,7 +7,6 @@ const {
   parseGraph,
   propertyEdits,
   layout,
-  drawio,
 } = require("./graph");
 
 async function openSource(graphUri, source) {
@@ -139,22 +138,6 @@ function activate(context) {
               (n) => n.id === m.id,
             );
             if (node?.source) await openSource(doc.uri, node.source);
-          } else if (m.type === "export") {
-            const graph = parseGraph(doc.getText());
-            const uri = await vscode.window.showSaveDialog({
-              defaultUri: doc.uri.with({
-                path: doc.uri.path.replace(/\.json$/i, ".drawio"),
-              }),
-              filters: { "draw.io": ["drawio"] },
-            });
-            if (uri) {
-              if (!uri.path.toLowerCase().endsWith(".drawio"))
-                throw new Error("Choose a .drawio file.");
-              await vscode.workspace.fs.writeFile(
-                uri,
-                Buffer.from(drawio(graph, await sceneFor(graph))),
-              );
-            }
           }
         } catch (err) {
           await report("error", err);

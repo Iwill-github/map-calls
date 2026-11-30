@@ -16,21 +16,11 @@
 
 [Examples](#examples) · [Install](#install) · [Quick start](#quick-start)
 
-The Codex skill traces calls from source into a `.calls.json` document. The Map Calls VS Code extension lays it out, edits function notes and opens definitions beside the graph. Shared callees appear once and recursive edges point back to their targets.
-
-Open the source repository as a workspace folder and install the VSIX from [GitHub Releases](https://github.com/Iwill-github/map-calls/releases) using **Extensions → … → Install from VSIX…**. In a WSL or SSH window, install the extension on the workspace host. Open [grid.calls.json](demo/grid.calls.json) or [signal_pipeline.calls.json](demo/signal_pipeline.calls.json) to try it.
-
-- Click a node’s **− / +** control to fold or expand its outgoing calls. Drag the background to pan. Use the zoom controls or Ctrl + wheel to zoom.
-- Right-click anywhere on a node to open its properties. Right-click the panel or the same node again to close it. Double-click the node or its open properties to edit the descriptions. **Save** writes them to the graph file.
-- Ctrl-click a node to open its definition beside the graph. Source paths resolve from the workspace folder containing the graph. For a standalone file the graph’s own folder is used.
-- **Export .drawio** writes a fully expanded, editable drawing.
-
-The **Properties position** setting above the graph defaults to **Right**. Choose **At node** to place the panel at the selected function. VS Code remembers the setting for future graphs.
+The Codex skill traces calls from source into a `.mapcalls` document. The Map Calls VS Code extension lays it out, edits function notes and opens definitions beside the graph. Shared callees appear once and recursive edges point back to their targets.
 
 ## Examples
 
 <table>
-<tr><th width="50%">Grid reduction</th><th width="50%">Signal pipeline</th></tr>
 <tr><th colspan="2">Fold and expand child calls</th></tr>
 <tr>
 <td><a href="assets/grid-fold.gif"><img src="assets/grid-fold.gif" alt="grid — Fold and expand child calls" width="100%"></a></td>
@@ -48,17 +38,19 @@ The **Properties position** setting above the graph defaults to **Right**. Choos
 </tr>
 </table>
 
-Open the example graphs in VS Code. [Grid reduction](demo/grid.calls.json) · [Signal pipeline](demo/signal_pipeline.calls.json)
+Open an example graph in VS Code. [grid.mapcalls](demo/grid.mapcalls) · [signal_pipeline.mapcalls](demo/signal_pipeline.mapcalls)
 
 ## Install
 
 ### VS Code extension
 
-Download the VSIX from [GitHub Releases](https://github.com/Iwill-github/map-calls/releases) and run the following command from the directory containing the download. For WSL or Remote SSH, run it in the integrated terminal of the connected VS Code window.
+Download the VSIX under **Assets** on the latest release page. Run the command below in the download directory, or choose **Extensions → … → Install from VSIX…**. For WSL or Remote SSH, use the integrated terminal of the connected window. [Latest release](https://github.com/Iwill-github/map-calls/releases/latest)
 
 ```sh
 code --install-extension ./map-calls-0.1.1.vsix
 ```
+
+v0.1.1 opens `.calls.json` graphs. To open the `.mapcalls` files generated in the quick start below, build the VSIX from this checkout and select it with **Install from VSIX…**. [Build instructions](vscode-extension/README.md#build)
 
 ### Codex skill
 
@@ -72,30 +64,26 @@ cp -R SKILL.md LICENSE agents demo "$skill_dir/"
 
 ## Quick start
 
-Open Codex in this repository and choose an example prompt.
-
-### Grid reduction
-
 ```text
-Use $map-calls to trace calls from sumGrid in demo/grid.cc. Start with sumColumn collapsed and write codex/reports/sumGrid.calls.json.
+$map-calls Trace calls from sumGrid in demo/grid.cc. Start with sumColumn collapsed and write codex/reports/sumGrid.mapcalls.
 ```
 
-Open the generated file in VS Code. Expand `sumColumn` to reveal `makeColumnView`, `gridElement`, and `elementOffset`. Collapse it again to hide those three levels while `sumRow` and the shared `sumRange` stay visible. Expand `sumRange` to see its call to `readValue`.
-
-### Signal pipeline
-
 ```text
-Use $map-calls to trace calls from analyzeSignal in demo/signal_pipeline.cc. Start with updateStats collapsed and write codex/reports/analyzeSignal.calls.json.
+$map-calls Trace calls from analyzeSignal in demo/signal_pipeline.cc. Start with updateStats collapsed and write codex/reports/analyzeSignal.mapcalls.
 ```
 
-In VS Code, expand `updateStats` to see how `trackPeak` uses `sampleMagnitude`. The two purple edges from `summarizeSignal` identify the possible targets of the filter function pointer. Right-click the entry node to see its signature, parameters, and source location.
+Start Codex in the repository root and enter either prompt above. Then open the repository root in VS Code and select the generated `.mapcalls` file in `codex/reports/`.
 
-## Use in your own repository
-
-Give Codex a function, module directory, or repository path and a destination directory or `.calls.json` filename. You can also specify a maximum trace depth, an initial expansion depth, or branches to collapse. Include the relevant build target or configuration if the call path depends on it.
+Give Codex a function, module directory, or repository path and a destination directory or `.mapcalls` filename. You can also specify a maximum trace depth, an initial expansion depth, or branches to collapse. Include the relevant build target or configuration if the call path depends on it.
 
 The diagram uses the language of the request. Chinese prompts produce Chinese labels and descriptions, and English prompts produce English ones. You can explicitly request either language. Function names, signatures, source paths, and condition expressions appear as written in the source.
 
-## License
+- Click a node’s **− / +** control to fold or expand its outgoing calls. Drag the background to pan. Use the zoom controls or Ctrl + wheel to zoom. Choose **Fit** to frame all visible nodes.
+- Right-click anywhere on a node to open its properties. Right-click the panel or the same node again to close it. Double-click the node or its open properties to edit the descriptions. **Save** writes them to the graph file.
+- Ctrl-click a node to open its definition beside the graph. Source paths resolve from the workspace folder containing the graph. For a standalone file the graph’s own folder is used.
+
+The **Properties position** setting above the graph defaults to **Right**. Choose **At node** to place the panel at the selected function. VS Code remembers the setting for future graphs.
+
+A `.mapcalls` file contains JSON. Use **Reopen Editor With… → Text Editor** to inspect it. Existing `.calls.json` graphs still open and save.
 
 [MIT License](LICENSE)

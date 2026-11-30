@@ -384,7 +384,6 @@ document.onkeydown = (e) => {
 $("minus").onclick = () => zoom(1 / 1.25);
 $("plus").onclick = () => zoom(1.25);
 $("fit").onclick = () => fit();
-$("export").onclick = () => vscode.postMessage({ type: "export" });
 canvas.addEventListener(
   "wheel",
   (e) => {

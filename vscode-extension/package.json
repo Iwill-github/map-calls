@@ -3,7 +3,7 @@
   "displayName": "Map Calls",
   "description": "Explore source call graphs, edit function notes, and follow calls into code.",
   "publisher": "Iwill-github",
-  "version": "0.1.1",
+  "version": "0.1.0",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -25,8 +25,11 @@
     "customEditors": [
       {
         "viewType": "mapCalls.graph",
-        "displayName": "Map Calls",
+        "displayName": "Map Calls Graph",
         "selector": [
+          {
+            "filenamePattern": "*.mapcalls"
+          },
           {
             "filenamePattern": "*.calls.json"
           }
@@ -35,6 +38,10 @@
       }
     ],
     "jsonValidation": [
+      {
+        "fileMatch": "*.mapcalls",
+        "url": "./calls.schema.json"
+      },
       {
         "fileMatch": "*.calls.json",
         "url": "./calls.schema.json"
@@ -58,7 +65,15 @@
           "description": "Where to display function properties in the call graph."
         }
       }
-    }
+    },
+    "languages": [
+      {
+        "id": "json",
+        "extensions": [
+          ".mapcalls"
+        ]
+      }
+    ]
   },
   "scripts": {
     "test": "node --test test/*.test.js",
