@@ -1,5 +1,6 @@
 {
   "version": 1,
+  "sourceBase": "graph",
   "title": "Signal pipeline",
   "entry": "api",
   "collapsed": [
@@ -23,7 +24,7 @@
         }
       ],
       "source": {
-        "path": "demo/signal_pipeline.cc",
+        "path": "signal_pipeline.cc",
         "line": 93
       }
     },
@@ -40,7 +41,7 @@
         }
       ],
       "source": {
-        "path": "demo/signal_pipeline.cc",
+        "path": "signal_pipeline.cc",
         "line": 50
       }
     },
@@ -61,7 +62,7 @@
         }
       ],
       "source": {
-        "path": "demo/signal_pipeline.cc",
+        "path": "signal_pipeline.cc",
         "line": 80
       }
     },
@@ -82,7 +83,7 @@
         }
       ],
       "source": {
-        "path": "demo/signal_pipeline.cc",
+        "path": "signal_pipeline.cc",
         "line": 38
       }
     },
@@ -107,7 +108,7 @@
         }
       ],
       "source": {
-        "path": "demo/signal_pipeline.cc",
+        "path": "signal_pipeline.cc",
         "line": 33
       }
     },
@@ -128,7 +129,7 @@
         }
       ],
       "source": {
-        "path": "demo/signal_pipeline.cc",
+        "path": "signal_pipeline.cc",
         "line": 45
       }
     },
@@ -145,7 +146,7 @@
         }
       ],
       "source": {
-        "path": "demo/signal_pipeline.cc",
+        "path": "signal_pipeline.cc",
         "line": 20
       }
     },
@@ -166,7 +167,7 @@
         }
       ],
       "source": {
-        "path": "demo/signal_pipeline.cc",
+        "path": "signal_pipeline.cc",
         "line": 28
       }
     },
@@ -187,7 +188,7 @@
         }
       ],
       "source": {
-        "path": "demo/signal_pipeline.cc",
+        "path": "signal_pipeline.cc",
         "line": 74
       }
     },
@@ -208,7 +209,7 @@
         }
       ],
       "source": {
-        "path": "demo/signal_pipeline.cc",
+        "path": "signal_pipeline.cc",
         "line": 66
       }
     },
@@ -225,7 +226,7 @@
         }
       ],
       "source": {
-        "path": "demo/signal_pipeline.cc",
+        "path": "signal_pipeline.cc",
         "line": 58
       }
     },
@@ -235,7 +236,7 @@
       "kind": "decision",
       "description": "空输入提前返回。",
       "source": {
-        "path": "demo/signal_pipeline.cc",
+        "path": "signal_pipeline.cc",
         "line": 95
       }
     },
@@ -245,7 +246,7 @@
       "kind": "note",
       "description": "返回零初始化的统计结果。",
       "source": {
-        "path": "demo/signal_pipeline.cc",
+        "path": "signal_pipeline.cc",
         "line": 96
       }
     }
@@ -256,7 +257,7 @@
       "kind": "flow",
       "sites": [
         {
-          "path": "demo/signal_pipeline.cc",
+          "path": "signal_pipeline.cc",
           "line": 95
         }
       ],
@@ -267,7 +268,7 @@
       "kind": "flow",
       "sites": [
         {
-          "path": "demo/signal_pipeline.cc",
+          "path": "signal_pipeline.cc",
           "line": 96
         }
       ],
@@ -279,7 +280,7 @@
       "kind": "call",
       "sites": [
         {
-          "path": "demo/signal_pipeline.cc",
+          "path": "signal_pipeline.cc",
           "line": 98
         }
       ],
@@ -291,7 +292,7 @@
       "kind": "call",
       "sites": [
         {
-          "path": "demo/signal_pipeline.cc",
+          "path": "signal_pipeline.cc",
           "line": 99
         }
       ],
@@ -303,7 +304,7 @@
       "kind": "indirect",
       "sites": [
         {
-          "path": "demo/signal_pipeline.cc",
+          "path": "signal_pipeline.cc",
           "line": 84
         }
       ],
@@ -316,7 +317,7 @@
       "kind": "indirect",
       "sites": [
         {
-          "path": "demo/signal_pipeline.cc",
+          "path": "signal_pipeline.cc",
           "line": 84
         }
       ],
@@ -329,7 +330,7 @@
       "kind": "call",
       "sites": [
         {
-          "path": "demo/signal_pipeline.cc",
+          "path": "signal_pipeline.cc",
           "line": 84
         }
       ],
@@ -340,11 +341,11 @@
       "kind": "call",
       "sites": [
         {
-          "path": "demo/signal_pipeline.cc",
+          "path": "signal_pipeline.cc",
           "line": 40
         },
         {
-          "path": "demo/signal_pipeline.cc",
+          "path": "signal_pipeline.cc",
           "line": 41
         }
       ],
@@ -355,11 +356,11 @@
       "kind": "call",
       "sites": [
         {
-          "path": "demo/signal_pipeline.cc",
+          "path": "signal_pipeline.cc",
           "line": 41
         },
         {
-          "path": "demo/signal_pipeline.cc",
+          "path": "signal_pipeline.cc",
           "line": 42
         }
       ],
@@ -370,7 +371,7 @@
       "kind": "call",
       "sites": [
         {
-          "path": "demo/signal_pipeline.cc",
+          "path": "signal_pipeline.cc",
           "line": 41
         }
       ],
@@ -381,7 +382,7 @@
       "kind": "call",
       "sites": [
         {
-          "path": "demo/signal_pipeline.cc",
+          "path": "signal_pipeline.cc",
           "line": 47
         }
       ],
@@ -392,7 +393,7 @@
       "kind": "call",
       "sites": [
         {
-          "path": "demo/signal_pipeline.cc",
+          "path": "signal_pipeline.cc",
           "line": 47
         }
       ],
@@ -403,7 +404,7 @@
       "kind": "call",
       "sites": [
         {
-          "path": "demo/signal_pipeline.cc",
+          "path": "signal_pipeline.cc",
           "line": 77
         }
       ],
@@ -414,7 +415,7 @@
       "kind": "call",
       "sites": [
         {
-          "path": "demo/signal_pipeline.cc",
+          "path": "signal_pipeline.cc",
           "line": 68
         }
       ],

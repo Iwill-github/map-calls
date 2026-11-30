@@ -3,10 +3,10 @@ const ELK = require("elkjs/lib/elk.bundled.js");
 const { parseTree, findNodeAtLocation } = require("jsonc-parser");
 const elk = new ELK();
 
-function definitionUri(uriApi, graphUri, folderUri, source) {
+function definitionUri(uriApi, graphUri, folderUri, source, sourceBase) {
   checkLocation(source);
   const base =
-    folderUri ??
+    (sourceBase === "graph" ? undefined : folderUri) ??
     graphUri.with({ path: require("node:path").posix.dirname(graphUri.path) });
   return uriApi.joinPath(base, source.path);
 }

@@ -17,7 +17,7 @@ for (const file of fixtures) {
       const graph = parseGraph(fs.readFileSync(file, "utf8"));
       const scene = await layout(graph);
       const sourceRoot =
-        file === process.env.MAP_CALLS_FFT ? path.dirname(file) : root;
+        file === process.env.MAP_CALLS_FFT || graph.sourceBase === "graph" ? path.dirname(file) : root;
       for (const loc of [
         ...graph.nodes.map((n) => n.source),
         ...graph.edges.flatMap((e) => e.sites),
@@ -110,6 +110,8 @@ test("definition URI preserves the workspace scheme and authority", () => {
     URI.parse("vscode-remote://ssh-remote+compute/home/dev/project"),
   ]) {
     const graph = Utils.joinPath(root, "reports", "fft.mapcalls");
+    const adjacent = definitionUri(Utils, graph, root, { path: "fft.cc", line: 1 }, "graph");
+    assert.equal(adjacent.toString(), Utils.joinPath(root, "reports", "fft.cc").toString());
     const dest = definitionUri(Utils, graph, root, source);
     assert.equal(dest.scheme, root.scheme);
     assert.equal(dest.authority, root.authority);

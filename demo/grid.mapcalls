@@ -1,5 +1,6 @@
 {
   "version": 1,
+  "sourceBase": "graph",
   "title": "Grid reduction",
   "entry": "api",
   "collapsed": [
@@ -23,7 +24,7 @@
         }
       ],
       "source": {
-        "path": "demo/grid.cc",
+        "path": "grid.cc",
         "line": 57
       }
     },
@@ -40,7 +41,7 @@
         }
       ],
       "source": {
-        "path": "demo/grid.cc",
+        "path": "grid.cc",
         "line": 43
       }
     },
@@ -57,7 +58,7 @@
         }
       ],
       "source": {
-        "path": "demo/grid.cc",
+        "path": "grid.cc",
         "line": 48
       }
     },
@@ -74,7 +75,7 @@
         }
       ],
       "source": {
-        "path": "demo/grid.cc",
+        "path": "grid.cc",
         "line": 9
       }
     },
@@ -103,7 +104,7 @@
         }
       ],
       "source": {
-        "path": "demo/grid.cc",
+        "path": "grid.cc",
         "line": 24
       }
     },
@@ -128,7 +129,7 @@
         }
       ],
       "source": {
-        "path": "demo/grid.cc",
+        "path": "grid.cc",
         "line": 34
       }
     },
@@ -157,7 +158,7 @@
         }
       ],
       "source": {
-        "path": "demo/grid.cc",
+        "path": "grid.cc",
         "line": 19
       }
     },
@@ -182,7 +183,7 @@
         }
       ],
       "source": {
-        "path": "demo/grid.cc",
+        "path": "grid.cc",
         "line": 14
       }
     },
@@ -199,7 +200,7 @@
         }
       ],
       "source": {
-        "path": "demo/grid.cc",
+        "path": "grid.cc",
         "line": 29
       }
     },
@@ -209,7 +210,7 @@
       "kind": "decision",
       "description": "sumGrid 根据 byRow 选择行或列。",
       "source": {
-        "path": "demo/grid.cc",
+        "path": "grid.cc",
         "line": 59
       }
     }
@@ -220,7 +221,7 @@
       "kind": "flow",
       "sites": [
         {
-          "path": "demo/grid.cc",
+          "path": "grid.cc",
           "line": 59
         }
       ],
@@ -231,7 +232,7 @@
       "kind": "call",
       "sites": [
         {
-          "path": "demo/grid.cc",
+          "path": "grid.cc",
           "line": 60
         }
       ],
@@ -243,7 +244,7 @@
       "kind": "call",
       "sites": [
         {
-          "path": "demo/grid.cc",
+          "path": "grid.cc",
           "line": 62
         }
       ],
@@ -255,7 +256,7 @@
       "kind": "call",
       "sites": [
         {
-          "path": "demo/grid.cc",
+          "path": "grid.cc",
           "line": 45
         }
       ],
@@ -266,7 +267,7 @@
       "kind": "call",
       "sites": [
         {
-          "path": "demo/grid.cc",
+          "path": "grid.cc",
           "line": 45
         }
       ],
@@ -277,7 +278,7 @@
       "kind": "call",
       "sites": [
         {
-          "path": "demo/grid.cc",
+          "path": "grid.cc",
           "line": 50
         }
       ],
@@ -288,7 +289,7 @@
       "kind": "call",
       "sites": [
         {
-          "path": "demo/grid.cc",
+          "path": "grid.cc",
           "line": 51
         }
       ],
@@ -299,7 +300,7 @@
       "kind": "call",
       "sites": [
         {
-          "path": "demo/grid.cc",
+          "path": "grid.cc",
           "line": 26
         }
       ],
@@ -310,7 +311,7 @@
       "kind": "call",
       "sites": [
         {
-          "path": "demo/grid.cc",
+          "path": "grid.cc",
           "line": 21
         }
       ],
@@ -321,7 +322,7 @@
       "kind": "call",
       "sites": [
         {
-          "path": "demo/grid.cc",
+          "path": "grid.cc",
           "line": 36
         }
       ],
@@ -332,7 +333,7 @@
       "kind": "recursion",
       "sites": [
         {
-          "path": "demo/grid.cc",
+          "path": "grid.cc",
           "line": 40
         }
       ],

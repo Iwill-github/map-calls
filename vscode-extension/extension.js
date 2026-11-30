@@ -9,9 +9,9 @@ const {
   layout,
 } = require("./graph");
 
-async function openSource(graphUri, source) {
+async function openSource(graphUri, source, sourceBase) {
   const folder = vscode.workspace.getWorkspaceFolder(graphUri);
-  const uri = definitionUri(vscode.Uri, graphUri, folder?.uri, source);
+  const uri = definitionUri(vscode.Uri, graphUri, folder?.uri, source, sourceBase);
   const doc = await vscode.workspace.openTextDocument(uri);
   if (source.line > doc.lineCount)
     throw new Error("The definition line is beyond the end of " + source.path);
@@ -134,10 +134,11 @@ function activate(context) {
               saving = false;
             }
           } else if (m.type === "source") {
-            const node = parseGraph(doc.getText()).nodes.find(
+            const graph = parseGraph(doc.getText());
+            const node = graph.nodes.find(
               (n) => n.id === m.id,
             );
-            if (node?.source) await openSource(doc.uri, node.source);
+            if (node?.source) await openSource(doc.uri, node.source, graph.sourceBase);
           }
         } catch (err) {
           await report("error", err);

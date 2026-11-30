@@ -10,6 +10,10 @@
       "type": "string",
       "minLength": 1
     },
+    "sourceBase": {
+      "const": "graph",
+      "description": "Resolve relative source paths from the directory containing this graph."
+    },
     "entry": {
       "type": "string",
       "minLength": 1
