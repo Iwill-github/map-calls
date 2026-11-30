@@ -3,7 +3,7 @@
   "displayName": "Map Calls",
   "description": "Explore source call graphs, edit function notes, and follow calls into code.",
   "publisher": "Iwill-github",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "license": "MIT",
   "repository": {
     "type": "git",

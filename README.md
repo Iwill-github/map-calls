@@ -15,23 +15,32 @@ The Codex skill traces calls from source into a `.calls.json` document. The Map 
 Open the source repository as a workspace folder and install the VSIX from [GitHub Releases](https://github.com/Iwill-github/map-calls/releases) using **Extensions → … → Install from VSIX…**. In a WSL or SSH window, install the extension on the workspace host. Open [grid.calls.json](demo/grid.calls.json) or [signal_pipeline.calls.json](demo/signal_pipeline.calls.json) to try it.
 
 - Click a node’s **− / +** control to fold or expand its outgoing calls. Drag the background to pan. Use the zoom controls or Ctrl + wheel to zoom.
-- Right-click anywhere on a node to inspect its signature, purpose, parameters and definition. Double-click the node or its open properties to edit the descriptions. **Save** writes them to the graph file.
+- Right-click anywhere on a node to open its properties on the node. Right-click the panel or the same node again to close it. Double-click the node or its open properties to edit the descriptions. **Save** writes them to the graph file.
 - Ctrl-click a node to open its definition beside the graph. Source paths resolve from the workspace folder containing the graph. For a standalone file the graph’s own folder is used.
 - **Export .drawio** writes a fully expanded, editable drawing.
 
 ## Examples
 
-### Grid reduction
+<table>
+<tr><th width="50%">Grid reduction</th><th width="50%">Signal pipeline</th></tr>
+<tr><th colspan="2">Fold and expand child calls</th></tr>
+<tr>
+<td><a href="assets/grid-fold.gif"><img src="assets/grid-fold.gif" alt="grid — Fold and expand child calls" width="100%"></a></td>
+<td><a href="assets/signal_pipeline-fold.gif"><img src="assets/signal_pipeline-fold.gif" alt="signal pipeline — Fold and expand child calls" width="100%"></a></td>
+</tr>
+<tr><th colspan="2">Right-click to open and close properties</th></tr>
+<tr>
+<td><a href="assets/grid-props.gif"><img src="assets/grid-props.gif" alt="grid — Right-click to open and close properties" width="100%"></a></td>
+<td><a href="assets/signal_pipeline-props.gif"><img src="assets/signal_pipeline-props.gif" alt="signal pipeline — Right-click to open and close properties" width="100%"></a></td>
+</tr>
+<tr><th colspan="2">Ctrl + left-click to open the definition beside the graph</th></tr>
+<tr>
+<td><a href="assets/grid-jump.gif"><img src="assets/grid-jump.gif" alt="grid — Ctrl + left-click to open the definition beside the graph" width="100%"></a></td>
+<td><a href="assets/signal_pipeline-jump.gif"><img src="assets/signal_pipeline-jump.gif" alt="signal pipeline — Ctrl + left-click to open the definition beside the graph" width="100%"></a></td>
+</tr>
+</table>
 
-Expand `sumColumn` to see where the row and column branches meet at `sumRange`. Right-click the shared node to inspect its signature, parameters and definition. [Open the example graph](demo/grid.calls.json)
-
-![Grid reduction in Map Calls, with both branches pointing to sumRange and its properties open](assets/grid-properties.png)
-
-### Signal pipeline
-
-Ctrl-click `summarizeSignal` to open its definition at line 80 beside the graph. The two filter targets remain visible while you read the implementation. [Open the example graph](demo/signal_pipeline.calls.json)
-
-![Signal pipeline in Map Calls alongside the summarizeSignal definition in signal_pipeline.cc](assets/signal-source.png)
+Open the example graphs in VS Code. [Grid reduction](demo/grid.calls.json) · [Signal pipeline](demo/signal_pipeline.calls.json)
 
 ## Install
 
@@ -40,7 +49,7 @@ Ctrl-click `summarizeSignal` to open its definition at line 80 beside the graph.
 Download the VSIX from [GitHub Releases](https://github.com/Iwill-github/map-calls/releases) and run the following command from the directory containing the download. For WSL or Remote SSH, run it in the integrated terminal of the connected VS Code window.
 
 ```sh
-code --install-extension ./map-calls-0.1.0.vsix
+code --install-extension ./map-calls-0.1.1.vsix
 ```
 
 ### Codex skill

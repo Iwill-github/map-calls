@@ -71,6 +71,7 @@ textarea:focus {
   outline: 2px solid #79568a;
 }
 main {
+  overflow: hidden;
   position: relative;
   flex: 1;
   min-height: 0;
@@ -158,8 +159,6 @@ svg#canvas:active {
 aside,
 #status {
   position: absolute;
-  right: 14px;
-  top: 14px;
   width: min(345px, calc(100% - 28px));
   background: white;
   border: 1px solid #cfc4d5;
@@ -233,7 +232,7 @@ textarea {
   background: #563f63;
 }
 #status {
-  top: auto;
+  right: 14px;
   bottom: 10px;
   color: #792c30;
   border-color: #c78185;

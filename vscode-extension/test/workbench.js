@@ -116,6 +116,22 @@ async function run() {
       // Hit the card margin, then double-click the contents of the properties panel.
       await target.click({ button: "right", position: { x: 5, y: 5 } });
       const panel = frame.locator("#panel");
+      async function assertPanelOnNode() {
+        const card = await target.locator(".card").boundingBox();
+        const box = await panel.boundingBox();
+        assert.ok(box && box.x >= card.x && box.x <= card.x + card.width);
+        assert.ok(box.y >= card.y && box.y <= card.y + card.height);
+      }
+      await assertPanelOnNode();
+      await frame.locator("#plus").click();
+      await assertPanelOnNode();
+      await panel.locator("h2").click({ button: "right" });
+      await panel.waitFor({ state: "hidden" });
+      await frame.locator("#fit").click();
+      await target.click({ button: "right", position: { x: 5, y: 5 } });
+      await target.click({ button: "right", position: { x: 5, y: 5 } });
+      await panel.waitFor({ state: "hidden" });
+      await target.click({ button: "right", position: { x: 5, y: 5 } });
       assert.match(
         await panel.innerText(),
         new RegExp(demo.name + "\\.cc:" + demo.line),

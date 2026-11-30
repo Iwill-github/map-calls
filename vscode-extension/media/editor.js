@@ -39,6 +39,7 @@ function move() {
     "transform",
     "translate(" + camera.x + " " + camera.y + ") scale(" + camera.k + ")",
   );
+  positionPanel();
   persist();
 }
 function fit(initial = false) {
@@ -97,6 +98,36 @@ function visible() {
   }
   return { ids, edges };
 }
+function positionPanel(makeRoom = false) {
+  if (panel.hidden) return;
+  const card = world.querySelector(".node.active .card");
+  if (!card) return;
+  const node = card.getBoundingClientRect();
+  const area = canvas.getBoundingClientRect();
+  if (!area.width || !area.height) return;
+  const x = node.left - area.left + Math.min(10, node.width / 4);
+  const y = node.top - area.top + node.height / 2;
+  const width = area.width - x - 4;
+  const height = area.height - y - 4;
+  if (makeRoom && camera) {
+    // Leave room to read and scroll a card opened at the edge of the canvas.
+    const dx = Math.min(0, width - Math.min(260, area.width - 8));
+    const dy = Math.min(0, height - Math.min(180, area.height - 8));
+    const shiftX = x < 0 ? 4 - x : dx;
+    const shiftY = y < 0 ? 4 - y : dy;
+    if (shiftX || shiftY) {
+      camera.x += shiftX;
+      camera.y += shiftY;
+      move();
+      return;
+    }
+  }
+  panel.style.left = x + "px";
+  panel.style.top = y + "px";
+  panel.style.maxWidth = Math.max(0, width) + "px";
+  panel.style.maxHeight = Math.max(0, height) + "px";
+}
+new ResizeObserver(() => positionPanel()).observe(canvas);
 function closePanel() {
   selected = undefined;
   editVersion = undefined;
@@ -219,6 +250,7 @@ function properties(id, editing) {
     el.classList.toggle("active", el.dataset.id === id);
   panel.replaceChildren();
   panel.hidden = false;
+  positionPanel(true);
   const head = element("div");
   head.className = "panel-head";
   const close = action("×", closePanel);
@@ -261,7 +293,7 @@ function properties(id, editing) {
       });
     };
     panel.append(form);
-    desc.focus();
+    desc.focus({ preventScroll: true });
   } else {
     panel.append(
       element("h3", "Description"),
@@ -287,8 +319,15 @@ world.addEventListener("contextmenu", (e) => {
   if (n) {
     e.preventDefault();
     e.stopPropagation();
-    properties(n.dataset.id, false);
+    if (selected === n.dataset.id && editVersion === undefined) closePanel();
+    else properties(n.dataset.id, false);
   }
+});
+panel.addEventListener("contextmenu", (e) => {
+  if (editVersion !== undefined) return;
+  e.preventDefault();
+  e.stopPropagation();
+  closePanel();
 });
 world.addEventListener("click", (e) => {
   const n = e.target.closest(".node");
