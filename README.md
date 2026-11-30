@@ -21,9 +21,11 @@ The Codex skill traces calls from source into a `.calls.json` document. The Map 
 Open the source repository as a workspace folder and install the VSIX from [GitHub Releases](https://github.com/Iwill-github/map-calls/releases) using **Extensions → … → Install from VSIX…**. In a WSL or SSH window, install the extension on the workspace host. Open [grid.calls.json](demo/grid.calls.json) or [signal_pipeline.calls.json](demo/signal_pipeline.calls.json) to try it.
 
 - Click a node’s **− / +** control to fold or expand its outgoing calls. Drag the background to pan. Use the zoom controls or Ctrl + wheel to zoom.
-- Right-click anywhere on a node to open its properties on the node. Right-click the panel or the same node again to close it. Double-click the node or its open properties to edit the descriptions. **Save** writes them to the graph file.
+- Right-click anywhere on a node to open its properties. Right-click the panel or the same node again to close it. Double-click the node or its open properties to edit the descriptions. **Save** writes them to the graph file.
 - Ctrl-click a node to open its definition beside the graph. Source paths resolve from the workspace folder containing the graph. For a standalone file the graph’s own folder is used.
 - **Export .drawio** writes a fully expanded, editable drawing.
+
+The **Properties position** setting above the graph defaults to **Right**. Choose **At node** to place the panel at the selected function. VS Code remembers the setting for future graphs.
 
 ## Examples
 

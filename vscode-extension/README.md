@@ -8,7 +8,7 @@
 
 Open a `.calls.json` file in VS Code to explore the calls from a source entry point. Open the containing source repository as a workspace folder so definition paths resolve on the correct local, WSL or Remote SSH filesystem.
 
-Click **− / +** on a node to fold its descendants. Right-click a node to open its properties on the node. Right-click the panel or the same node again to close it. Double-click the node or its properties to edit descriptions and save them to the graph. Ctrl-click the node to open the source beside the graph. Drag the background to pan or use **Fit** to frame the visible graph. **Export .drawio** saves the full graph as an editable drawing.
+Click **− / +** on a node to fold its descendants. Right-click a node to open its properties. Right-click the panel or the same node again to close it. Double-click the node or its properties to edit descriptions and save them to the graph. Ctrl-click the node to open the source beside the graph. Drag the background to pan or use **Fit** to frame the visible graph. **Export .drawio** saves the full graph as an editable drawing.
 
 Download the VSIX from [GitHub Releases](https://github.com/Iwill-github/map-calls/releases) and choose **Extensions → … → Install from VSIX…**. Find two example graphs and their C++ sources in the repository's [demo directory](https://github.com/Iwill-github/map-calls/tree/main/demo).
 
@@ -17,6 +17,8 @@ To install from the command line, open a terminal in the directory containing th
 ```sh
 code --install-extension ./map-calls-0.1.1.vsix
 ```
+
+The **Properties position** setting above the graph defaults to **Right**. Choose **At node** to place the panel at the selected function. VS Code remembers the setting for future graphs.
 
 ## Examples
 

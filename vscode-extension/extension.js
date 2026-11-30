@@ -73,10 +73,31 @@ function activate(context) {
         }
       }
 
+      const config = () => vscode.workspace.getConfiguration("mapCalls", doc.uri);
+      const sendPlacement = () => web.postMessage({
+        type: "placement",
+        value: config().get("propertiesPosition", "right"),
+      });
+      const preferences = vscode.workspace.onDidChangeConfiguration(e => {
+        if (e.affectsConfiguration("mapCalls.propertiesPosition", doc.uri)) void sendPlacement();
+      });
       let saving = false;
       const messages = web.onDidReceiveMessage(async (m) => {
         try {
-          if (m.type === "ready") return await refresh();
+          if (m.type === "ready") {
+          await sendPlacement();
+          return await refresh();
+        }
+        if (m.type === "placement" && ["right", "node"].includes(m.value)) {
+          const settings = config();
+          const current = settings.inspect("propertiesPosition");
+          const target = current?.workspaceValue !== undefined
+            ? vscode.ConfigurationTarget.Workspace : vscode.ConfigurationTarget.Global;
+          try {
+            await settings.update("propertiesPosition", m.value, target);
+          } finally { await sendPlacement(); }
+          return;
+        }
           if (m.type === "save") {
             if (saving) throw new Error("A save is in progress.");
             if (doc.version !== m.version)
@@ -144,6 +165,7 @@ function activate(context) {
       });
       panel.onDidDispose(() => {
         messages.dispose();
+        preferences.dispose();
         changes.dispose();
       });
     },

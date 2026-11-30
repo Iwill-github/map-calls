@@ -9,6 +9,8 @@ let graph, scene, version, nodes, outgoing, selected, editVersion;
 let view = vscode.getState() || {};
 let folded = new Set(view.folded || []);
 let camera = view.camera;
+const popup = $("popup");
+let anchor = { x: 0.5, y: 0.5 };
 function persist() {
   vscode.setState({ camera, folded: [...folded] });
 }
@@ -100,13 +102,21 @@ function visible() {
 }
 function positionPanel(makeRoom = false) {
   if (panel.hidden) return;
+  if ($("placement").value === "right") {
+    const width = Math.max(0, Math.min(345, canvas.clientWidth - 28));
+    popup.setAttribute("width", width);
+    popup.setAttribute("height", Math.max(0, canvas.clientHeight - 28));
+    popup.setAttribute("x", canvas.clientWidth - width - 14);
+    popup.setAttribute("y", 14);
+    return;
+  }
   const card = world.querySelector(".node.active .card");
   if (!card) return;
   const node = card.getBoundingClientRect();
   const area = canvas.getBoundingClientRect();
   if (!area.width || !area.height) return;
-  const x = node.left - area.left + Math.min(10, node.width / 4);
-  const y = node.top - area.top + node.height / 2;
+  const x = node.left - area.left + node.width * anchor.x;
+  const y = node.top - area.top + node.height * anchor.y;
   const width = area.width - x - 4;
   const height = area.height - y - 4;
   if (makeRoom && camera) {
@@ -122,12 +132,16 @@ function positionPanel(makeRoom = false) {
       return;
     }
   }
-  panel.style.left = x + "px";
-  panel.style.top = y + "px";
-  panel.style.maxWidth = Math.max(0, width) + "px";
-  panel.style.maxHeight = Math.max(0, height) + "px";
+  popup.setAttribute("x", x);
+  popup.setAttribute("y", y);
+  popup.setAttribute("width", Math.max(0, Math.min(345, width)));
+  popup.setAttribute("height", Math.max(0, height));
 }
 new ResizeObserver(() => positionPanel()).observe(canvas);
+$("placement").onchange = () => {
+  positionPanel(true);
+  vscode.postMessage({ type: "placement", value: $("placement").value });
+};
 function closePanel() {
   selected = undefined;
   editVersion = undefined;
@@ -240,9 +254,11 @@ function render() {
   world.replaceChildren(drawing);
   $("count").textContent = ids.size + " / " + graph.nodes.length + " nodes";
 }
-function properties(id, editing) {
+function properties(id, editing, point) {
   const n = nodes.get(id);
   if (!n) return closePanel();
+  if (point) anchor = point;
+  else if (selected !== id) anchor = { x: 0.5, y: 0.5 };
   selected = id;
   editVersion = editing ? version : undefined;
   statusBox.hidden = true;
@@ -320,7 +336,13 @@ world.addEventListener("contextmenu", (e) => {
     e.preventDefault();
     e.stopPropagation();
     if (selected === n.dataset.id && editVersion === undefined) closePanel();
-    else properties(n.dataset.id, false);
+    else {
+      const box = n.querySelector(".card").getBoundingClientRect();
+      properties(n.dataset.id, false, {
+        x: Math.max(0, Math.min(1, (e.clientX - box.left) / box.width)),
+        y: Math.max(0, Math.min(1, (e.clientY - box.top) / box.height)),
+      });
+    }
   }
 });
 panel.addEventListener("contextmenu", (e) => {
@@ -366,7 +388,7 @@ $("export").onclick = () => vscode.postMessage({ type: "export" });
 canvas.addEventListener(
   "wheel",
   (e) => {
-    if (!camera) return;
+    if (!camera || panel.contains(e.target)) return;
     e.preventDefault();
     if (e.ctrlKey || e.metaKey) {
       const p = canvasPosition(e);
@@ -381,7 +403,7 @@ canvas.addEventListener(
 );
 let drag;
 canvas.onpointerdown = (e) => {
-  if (camera && e.button === 0 && !e.target.closest(".node")) {
+  if (camera && e.button === 0 && !e.target.closest(".node, #panel")) {
     drag = { x: e.clientX - camera.x, y: e.clientY - camera.y };
     canvas.setPointerCapture(e.pointerId);
   }
@@ -397,7 +419,10 @@ canvas.onlostpointercapture = () => {
   drag = undefined;
 };
 window.addEventListener("message", ({ data: m }) => {
-  if (m.type === "graph") {
+  if (m.type === "placement") {
+    $("placement").value = m.value;
+    positionPanel(true);
+  } else if (m.type === "graph") {
     if (!graph && !view.folded) folded = new Set(m.graph.collapsed || []);
     graph = m.graph;
     scene = m.scene;

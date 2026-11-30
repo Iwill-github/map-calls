@@ -18,7 +18,7 @@ jobs:
         working-directory: .
       - uses: actions/checkout@v4
         with:
-          ref: refs/tags/${{ steps.version.outputs.tag }}
+          ref: ${{ github.sha }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22

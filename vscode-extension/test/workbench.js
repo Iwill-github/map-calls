@@ -113,14 +113,34 @@ async function run() {
       if (demo.name === "grid")
         assert.equal(await frame.locator(".edge.recursion").count(), 1);
       const target = node(demo.shared);
+      const placement = frame.getByLabel("Properties position");
+      if (demo.name === "grid") assert.equal(await placement.inputValue(), "right");
+      else assert.equal(await placement.inputValue(), "node");
+      await placement.selectOption("right");
+      await target.click({ button: "right" });
+      const area = await frame.locator("#canvas").boundingBox();
+      const right = await frame.locator("#panel").boundingBox();
+      assert.ok(Math.abs(right.x + right.width - (area.x + area.width - 14)) < 2);
+      await placement.selectOption("node");
+      const beside = await frame.locator("#panel").boundingBox();
+      const card = await target.boundingBox();
+      assert.ok(beside.x >= card.x && beside.x <= card.x + card.width);
+      await frame.locator("#panel h2").click({ button:"right" });
       // Hit the card margin, then double-click the contents of the properties panel.
-      await target.click({ button: "right", position: { x: 5, y: 5 } });
+      await target.evaluate(el => el.addEventListener("contextmenu", event => {
+        const rect = el.querySelector(".card").getBoundingClientRect();
+        el.dataset.hitX = (event.clientX - rect.left) / rect.width;
+        el.dataset.hitY = (event.clientY - rect.top) / rect.height;
+      }, {once:true}));
+      await target.click({ button: "right", position: { x: 26, y: 12 } });
       const panel = frame.locator("#panel");
       async function assertPanelOnNode() {
         const card = await target.locator(".card").boundingBox();
         const box = await panel.boundingBox();
-        assert.ok(box && box.x >= card.x && box.x <= card.x + card.width);
-        assert.ok(box.y >= card.y && box.y <= card.y + card.height);
+        const hitX = Number(await target.getAttribute("data-hit-x"));
+        const hitY = Number(await target.getAttribute("data-hit-y"));
+        assert.ok(Math.abs(box.x - card.x - hitX * card.width) < 2);
+        assert.ok(Math.abs(box.y - card.y - hitY * card.height) < 2);
       }
       await assertPanelOnNode();
       await frame.locator("#plus").click();
@@ -128,7 +148,7 @@ async function run() {
       await panel.locator("h2").click({ button: "right" });
       await panel.waitFor({ state: "hidden" });
       await frame.locator("#fit").click();
-      await target.click({ button: "right", position: { x: 5, y: 5 } });
+      await target.click({ button: "right", position: { x: 30, y: 16 } });
       await target.click({ button: "right", position: { x: 5, y: 5 } });
       await panel.waitFor({ state: "hidden" });
       await target.click({ button: "right", position: { x: 5, y: 5 } });
@@ -181,6 +201,7 @@ async function run() {
         .first()
         .click({ button: "middle" });
       frame = await open(filename, demo.title);
+      assert.equal(await frame.getByLabel("Properties position").inputValue(), "node");
       await node(demo.shared).click({ button: "right" });
       await frame.locator("#panel").getByText(final, { exact: true }).waitFor();
       await frame.locator("#panel").getByLabel("Close properties").click();

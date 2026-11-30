@@ -18,6 +18,8 @@
 code --install-extension ./map-calls-0.1.1.vsix
 ```
 
+图上方的 **Properties position（属性框位置）** 默认选中 **Right（右侧）**。选择 **At node（接口旁）** 后，属性框会移到所选节点，VS Code 会记住这个设置。
+
 ## 示例
 
 <table>

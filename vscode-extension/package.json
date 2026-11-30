@@ -39,7 +39,26 @@
         "fileMatch": "*.calls.json",
         "url": "./calls.schema.json"
       }
-    ]
+    ],
+    "configuration": {
+      "title": "Map Calls",
+      "properties": {
+        "mapCalls.propertiesPosition": {
+          "type": "string",
+          "enum": [
+            "right",
+            "node"
+          ],
+          "enumDescriptions": [
+            "Keep the panel on the right side of the graph.",
+            "Open the panel at the selected function."
+          ],
+          "default": "right",
+          "scope": "window",
+          "description": "Where to display function properties in the call graph."
+        }
+      }
+    }
   },
   "scripts": {
     "test": "node --test test/*.test.js",

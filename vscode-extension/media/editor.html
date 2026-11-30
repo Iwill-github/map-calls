@@ -5,7 +5,9 @@
 <body>
 <header><div><span class="brand">Map Calls</span><h1 id="title">Call graph</h1></div>
 <nav aria-label="Graph controls"><button id="minus" aria-label="Zoom out">−</button><button id="fit" title="Fit visible graph">Fit</button><button id="plus" aria-label="Zoom in">+</button><button id="export">Export .drawio</button></nav></header>
-<main><svg id="canvas" aria-label="Call graph" tabindex="0"><defs><marker id="arrow" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="9" refY="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#605974"/></marker></defs><g id="world"></g></svg>
-<aside id="panel" hidden aria-label="Node properties"></aside><div id="status" role="alert" hidden></div></main>
+<div class="settings-bar"><label for="placement">Properties position</label>
+<select id="placement"><option value="right">Right</option><option value="node">At node</option></select></div>
+<main><svg id="canvas" aria-label="Call graph" tabindex="0"><defs><marker id="arrow" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="9" refY="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#605974"/></marker></defs><g id="world"></g><foreignObject id="popup" width="0" height="0"><aside xmlns="http://www.w3.org/1999/xhtml" id="panel" hidden aria-label="Node properties"></aside></foreignObject></svg>
+<div id="status" role="alert" hidden></div></main>
 <footer><span id="count"></span><span>Right-click for properties · Double-click to edit · Ctrl-click for source</span></footer>
 <script nonce="@NONCE@" src="@JS@"></script></body></html>
