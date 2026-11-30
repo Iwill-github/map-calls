@@ -17,59 +17,40 @@ Open the source repository as a workspace folder and install the VSIX from [GitH
 - Click a node’s **− / +** control to fold or expand its outgoing calls. Drag the background to pan. Use the zoom controls or Ctrl + wheel to zoom.
 - Right-click anywhere on a node to inspect its signature, purpose, parameters and definition. Double-click the node or its open properties to edit the descriptions. **Save** writes them to the graph file.
 - Ctrl-click a node to open its definition beside the graph. Source paths resolve from the workspace folder containing the graph. For a standalone file the graph’s own folder is used.
-- **Export .drawio** writes a fully expanded, editable drawing. The examples below also illustrate the skill’s native draw.io output.
+- **Export .drawio** writes a fully expanded, editable drawing.
 
 ## Examples
 
-<table width="100%">
-<tr>
-<th width="50%" align="center">Grid reduction</th>
-<th width="50%" align="center">Signal pipeline</th>
-</tr>
-<tr>
-<td width="50%" valign="top" align="center">
-<img src="assets/call-graph-preview.png" alt="Draw.io alternates between expanding and collapsing sumColumn. The shared sumRange node stays visible." width="96%" />
-</td>
-<td width="50%" valign="top" align="center">
-<img src="assets/signal-pipeline-preview.png" alt="Draw.io shows two possible filter targets and the updateStats branch expanded and collapsed." width="96%" />
-</td>
-</tr>
-<tr>
-<td colspan="2" align="center"><strong>Collapse and expand call branches</strong></td>
-</tr>
-<tr>
-<td width="50%" valign="top" align="center">
-<a href="assets/tooltip-preview.png" title="View the animation at full size">
-<img src="assets/tooltip-preview.png" alt="In draw.io, the pointer hovers over the yellow marker at the upper-right corner of sumGrid to reveal its signature, purpose, parameters, and source location, then moves away to dismiss the tooltip." width="90%" />
-</a>
-</td>
-<td width="50%" valign="top" align="center">
-<a href="assets/signal-pipeline-tooltip.png" title="View the animation at full size">
-<img src="assets/signal-pipeline-tooltip.png" alt="In draw.io, the pointer hovers over the yellow marker at the upper-right corner of analyzeSignal to reveal details about the input view and filter mode, then moves away to dismiss the tooltip." width="90%" />
-</a>
-</td>
-</tr>
-<tr>
-<td colspan="2" align="center"><strong>Inspect function details on hover</strong><br />Hover over the yellow dot at the upper-right corner of the function node.</td>
-</tr>
-<tr>
-<td width="50%" align="center">
-<a href="demo/grid.cc">Source</a> · <a href="assets/shared-kernel.en.drawio">English diagram</a> · <a href="assets/shared-kernel.drawio">Chinese diagram</a>
-</td>
-<td width="50%" align="center">
-<a href="demo/signal_pipeline.cc">Source</a> · <a href="assets/signal-pipeline.en.drawio">English diagram</a> · <a href="assets/signal-pipeline.drawio">Chinese diagram</a>
-</td>
-</tr>
-</table>
+### Grid reduction
+
+Expand `sumColumn` to see where the row and column branches meet at `sumRange`. Right-click the shared node to inspect its signature, parameters and definition. [Open the example graph](demo/grid.calls.json)
+
+![Grid reduction in Map Calls, with both branches pointing to sumRange and its properties open](assets/grid-properties.png)
+
+### Signal pipeline
+
+Ctrl-click `summarizeSignal` to open its definition at line 80 beside the graph. The two filter targets remain visible while you read the implementation. [Open the example graph](demo/signal_pipeline.calls.json)
+
+![Signal pipeline in Map Calls alongside the summarizeSignal definition in signal_pipeline.cc](assets/signal-source.png)
 
 ## Install
+
+### VS Code extension
+
+Download the VSIX from [GitHub Releases](https://github.com/Iwill-github/map-calls/releases) and run the following command from the directory containing the download. For WSL or Remote SSH, run it in the integrated terminal of the connected VS Code window.
+
+```sh
+code --install-extension ./map-calls-0.1.0.vsix
+```
+
+### Codex skill
 
 From the root of a checkout, copy the skill into your personal Codex skills directory.
 
 ```sh
 skill_dir="${CODEX_HOME:-$HOME/.codex}/skills/map-calls"
 mkdir -p "$skill_dir"
-cp -R SKILL.md LICENSE agents assets demo "$skill_dir/"
+cp -R SKILL.md LICENSE agents demo "$skill_dir/"
 ```
 
 ## Quick start
@@ -94,9 +75,9 @@ In VS Code, expand `updateStats` to see how `trackPeak` uses `sampleMagnitude`. 
 
 ## Use in your own repository
 
-Give Codex a function, module directory, or repository path and a destination directory, `.calls.json` filename or optional `.drawio` filename. You can also specify a maximum trace depth, an initial expansion depth, or branches to collapse. Include the relevant build target or configuration if the call path depends on it.
+Give Codex a function, module directory, or repository path and a destination directory or `.calls.json` filename. You can also specify a maximum trace depth, an initial expansion depth, or branches to collapse. Include the relevant build target or configuration if the call path depends on it.
 
-The diagram uses the language of the request. Chinese prompts produce Chinese labels and tooltips, and English prompts produce English ones. You can explicitly request either language. Function names, signatures, source paths, and condition expressions appear as written in the source.
+The diagram uses the language of the request. Chinese prompts produce Chinese labels and descriptions, and English prompts produce English ones. You can explicitly request either language. Function names, signatures, source paths, and condition expressions appear as written in the source.
 
 ## License
 

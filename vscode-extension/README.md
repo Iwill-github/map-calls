@@ -6,6 +6,22 @@ Click **− / +** on a node to fold its descendants. Right-click a node to inspe
 
 Download the VSIX from [GitHub Releases](https://github.com/Iwill-github/map-calls/releases) and choose **Extensions → … → Install from VSIX…**. Find two example graphs and their C++ sources in the repository's [demo directory](https://github.com/Iwill-github/map-calls/tree/main/demo).
 
+To install from the command line, open a terminal in the directory containing the downloaded VSIX. For WSL or Remote SSH, use the integrated terminal of the connected VS Code window.
+
+```sh
+code --install-extension ./map-calls-0.1.0.vsix
+```
+
+## Examples
+
+Right-click the shared `sumRange` node to inspect its signature and parameters.
+
+![Grid reduction with sumRange properties open](https://raw.githubusercontent.com/Iwill-github/map-calls/main/assets/grid-properties.png)
+
+Ctrl-click `summarizeSignal` to open its definition beside the call graph.
+
+![Signal pipeline with the function definition open at line 80](https://raw.githubusercontent.com/Iwill-github/map-calls/main/assets/signal-source.png)
+
 ## Build
 
 From `vscode-extension/` with Node.js 22 or newer:
