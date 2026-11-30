@@ -44,13 +44,7 @@ Open an example graph in VS Code. [grid.mapcalls](demo/grid.mapcalls) · [signal
 
 ### VS Code extension
 
-Download the VSIX under **Assets** on the latest release page. Run the command below in the download directory, or choose **Extensions → … → Install from VSIX…**. For WSL or Remote SSH, use the integrated terminal of the connected window. [Latest release](https://github.com/Iwill-github/map-calls/releases/latest)
-
-```sh
-code --install-extension ./map-calls-0.1.1.vsix
-```
-
-v0.1.1 opens `.calls.json` graphs. To open the `.mapcalls` files generated in the quick start below, build the VSIX from this checkout and select it with **Install from VSIX…**. [Build instructions](vscode-extension/README.md#build)
+Build the VSIX from this checkout and install it in VS Code. For WSL or Remote SSH, install it from the integrated terminal of the connected window. [Build and installation steps](vscode-extension/README.md#build)
 
 ### Codex skill
 
@@ -84,6 +78,6 @@ The diagram uses the language of the request. Chinese prompts produce Chinese la
 
 The **Properties position** setting above the graph defaults to **Right**. Choose **At node** to place the panel at the selected function. VS Code remembers the setting for future graphs.
 
-A `.mapcalls` file contains JSON. Use **Reopen Editor With… → Text Editor** to inspect it. Existing `.calls.json` graphs still open and save.
+A `.mapcalls` file contains JSON. Use **Reopen Editor With… → Text Editor** to inspect it.
 
 [MIT License](LICENSE)

@@ -34,13 +34,7 @@
 
 ## 安装
 
-从 GitHub 最新发布页的 **Assets** 下载 VSIX，在安装包所在目录运行以下命令。也可在 VS Code 扩展视图中选择「… → 从 VSIX 安装」。使用 WSL 或 Remote SSH 时，请在对应窗口的集成终端中运行。[最新发布版](https://github.com/Iwill-github/map-calls/releases/latest)
-
-```sh
-code --install-extension ./map-calls-0.1.1.vsix
-```
-
-v0.1.1 支持 `.calls.json`。要打开下方快速上手示例生成的 `.mapcalls` 文件，请从当前源码构建 VSIX，再通过「从 VSIX 安装」选择生成的安装包。[构建方法](#构建)
+构建 VSIX 后，在 VS Code 扩展视图中选择「… → 从 VSIX 安装」，然后选择生成的安装包。也可在终端运行 `code --install-extension 路径/安装包.vsix`。使用 WSL 或 Remote SSH 时，请在对应窗口的集成终端中运行。
 
 ### 构建
 
@@ -79,4 +73,4 @@ $map-calls 追踪 demo/signal_pipeline.cc 中从 analyzeSignal 开始的函数�
 
 图上方的 **Properties position（属性框位置）** 默认选中 **Right（右侧）**。选择 **At node（接口旁）** 后，属性框会移到所选节点，VS Code 会记住这个设置。
 
-`.mapcalls` 使用 JSON 保存。通过 VS Code 的“重新打开方式”选择“文本编辑器”可查看 JSON 源文件。旧的 `.calls.json` 也可直接打开和保存。
+`.mapcalls` 使用 JSON 保存。通过 VS Code 的“重新打开方式”选择“文本编辑器”可查看 JSON 源文件。
