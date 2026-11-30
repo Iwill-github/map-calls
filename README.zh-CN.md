@@ -28,7 +28,6 @@ Map Calls 的 Codex 技能从源码追踪函数调用，生成 `.calls.json` 文
 ## 示例
 
 <table>
-<tr><th width="50%">网格求和</th><th width="50%">信号处理</th></tr>
 <tr><th colspan="2">折叠与展开子调用</th></tr>
 <tr>
 <td><a href="assets/grid-fold.gif"><img src="assets/grid-fold.gif" alt="网格求和：折叠与展开子调用" width="100%"></a></td>
