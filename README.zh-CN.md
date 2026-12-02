@@ -46,7 +46,11 @@ Map Calls 的 Codex 技能从源码追踪函数调用，生成 `.mapcalls` 文�
 
 ### VS Code 插件
 
-从当前源码构建 VSIX 并安装到 VS Code。使用 WSL 或 Remote SSH 时，请在对应窗口的集成终端中安装。[构建和安装步骤](vscode-extension/README.zh-CN.md#构建)
+下载 `map-calls-0.1.1.vsix` 到 `vscode-extension/`，然后在本仓库根目录执行以下命令。使用 WSL 或 Remote SSH 时，请在对应窗口的集成终端中执行。 [最新发布版本](https://github.com/Iwill-github/map-calls/releases/latest) · [从源码构建](vscode-extension/README.zh-CN.md#构建)
+
+```sh
+code --install-extension ./vscode-extension/map-calls-0.1.1.vsix
+```
 
 ### Codex 技能
 

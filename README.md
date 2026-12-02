@@ -46,7 +46,11 @@ Open an example graph in VS Code. [grid.mapcalls](demo/grid.mapcalls) · [signal
 
 ### VS Code extension
 
-Build the VSIX from this checkout and install it in VS Code. For WSL or Remote SSH, install it from the integrated terminal of the connected window. [Build and installation steps](vscode-extension/README.md#build)
+Download `map-calls-0.1.1.vsix` into `vscode-extension/`, then run the following command from the repository root. For WSL or Remote SSH, use the integrated terminal of the connected window. [Latest release](https://github.com/Iwill-github/map-calls/releases/latest) · [Build from source](vscode-extension/README.md#build)
+
+```sh
+code --install-extension ./vscode-extension/map-calls-0.1.1.vsix
+```
 
 ### Codex skill
 
