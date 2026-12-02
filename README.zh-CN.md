@@ -46,11 +46,33 @@ Map Calls 的 Codex 技能从源码追踪函数调用，生成 `.mapcalls` 文�
 
 ### VS Code 插件
 
-下载 `map-calls-0.1.1.vsix` 到 `vscode-extension/`，然后在本仓库根目录执行以下命令。使用 WSL 或 Remote SSH 时，请在对应窗口的集成终端中执行。 [最新发布版本](https://github.com/Iwill-github/map-calls/releases/latest) · [从源码构建](vscode-extension/README.zh-CN.md#构建)
+下载 `map-calls-0.1.1.vsix` 到 `vscode-extension/`，然后在本仓库根目录执行以下命令。使用 WSL 或 Remote SSH 时，请在对应窗口的集成终端中执行。 [最新发布版本](https://github.com/Iwill-github/map-calls/releases/latest) · [从源码构建](#从源码构建)
 
 ```sh
 code --install-extension ./vscode-extension/map-calls-0.1.1.vsix
 ```
+
+也可以在 VS Code 扩展视图中选择「… → 从 VSIX 安装」，然后选中已下载或构建的安装包。
+
+### 从源码构建
+
+使用 Node.js 22 或更高版本，在仓库根目录执行以下命令。
+
+```sh
+cd vscode-extension
+npm ci
+npm test
+npm run package
+```
+
+<details>
+<summary>依赖许可证与交互测试</summary>
+
+插件使用 Eclipse Layout Kernel（elkjs）计算布局，遵循 EPL-2.0 许可证。编辑 JSON 字段时使用 jsonc-parser，遵循 MIT 许可证。安装包中附有这两份许可证。[elkjs](https://github.com/kieler/elkjs) · [jsonc-parser](https://github.com/microsoft/node-jsonc-parser)
+
+要测试鼠标交互，请在 OpenVSCode Server 测试实例中安装 VSIX，并将仓库的 `demo/` 文件夹复制到临时工作区。在 `vscode-extension/` 目录运行 `npx playwright-core install chromium` 安装 Chromium。将 `MAP_CALLS_TEST_SERVER` 设为测试实例的网址，`MAP_CALLS_TEST_WORKSPACE` 设为临时工作区的绝对路径，然后运行 `node test/workbench.js`。测试会依次打开两张图，编辑副本，并检查光标位置和编辑器分组。如果服务器需要连接令牌，可用 `MAP_CALLS_TOKEN_FILE` 指定令牌文件。
+
+</details>
 
 ### Codex 技能
 
@@ -65,11 +87,11 @@ cp -R SKILL.md LICENSE agents demo "$skill_dir/"
 ## 快速上手
 
 ```text
-$map-calls 追踪 demo/grid.cc 中从 sumGrid 开始的函数调用。初始折叠 sumColumn，将结果写入 codex/reports/sumGrid.mapcalls。
+$map-calls 追踪 demo/grid.cc 中从 sumGrid 开始的函数调用。将调用图保存到 codex/reports/ 目录下。
 ```
 
 ```text
-$map-calls 追踪 demo/signal_pipeline.cc 中从 analyzeSignal 开始的函数调用。初始折叠 updateStats，将结果写入 codex/reports/analyzeSignal.mapcalls。
+$map-calls 追踪 demo/signal_pipeline.cc 中从 analyzeSignal 开始的函数调用。将调用图保存到 codex/reports/ 目录下。
 ```
 
 在本仓库根目录启动 Codex，输入上面任一提示词。调用图生成后，在 VS Code 中打开仓库根目录，再打开 `codex/reports/` 下对应的 `.mapcalls` 文件。

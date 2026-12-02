@@ -46,11 +46,33 @@ Open an example graph in VS Code. [grid.mapcalls](demo/grid.mapcalls) · [signal
 
 ### VS Code extension
 
-Download `map-calls-0.1.1.vsix` into `vscode-extension/`, then run the following command from the repository root. For WSL or Remote SSH, use the integrated terminal of the connected window. [Latest release](https://github.com/Iwill-github/map-calls/releases/latest) · [Build from source](vscode-extension/README.md#build)
+Download `map-calls-0.1.1.vsix` into `vscode-extension/`, then run the following command from the repository root. For WSL or Remote SSH, use the integrated terminal of the connected window. [Latest release](https://github.com/Iwill-github/map-calls/releases/latest) · [Build from source](#build-from-source)
 
 ```sh
 code --install-extension ./vscode-extension/map-calls-0.1.1.vsix
 ```
+
+In VS Code, you can also choose **Extensions → … → Install from VSIX…** and select the downloaded or built package.
+
+### Build from source
+
+With Node.js 22 or newer, run these commands from the repository root.
+
+```sh
+cd vscode-extension
+npm ci
+npm test
+npm run package
+```
+
+<details>
+<summary>Dependency licenses and interaction tests</summary>
+
+Layout uses Eclipse Layout Kernel (elkjs), distributed under EPL-2.0. JSON token edits use jsonc-parser, distributed under MIT. The VSIX includes both licenses. [elkjs](https://github.com/kieler/elkjs) · [jsonc-parser](https://github.com/microsoft/node-jsonc-parser)
+
+For the mouse-interaction tests, install the VSIX in an OpenVSCode Server test instance and copy the repository's `demo/` folder into a disposable workspace. In `vscode-extension/`, run `npx playwright-core install chromium`. Set `MAP_CALLS_TEST_SERVER` to the workbench URL and `MAP_CALLS_TEST_WORKSPACE` to the workspace's absolute path, then run `node test/workbench.js`. The test opens both graphs, edits the copies, and checks the cursor and editor groups. If the server requires a connection token, set `MAP_CALLS_TOKEN_FILE` to the token file path.
+
+</details>
 
 ### Codex skill
 
@@ -65,11 +87,11 @@ cp -R SKILL.md LICENSE agents demo "$skill_dir/"
 ## Quick start
 
 ```text
-$map-calls Trace calls from sumGrid in demo/grid.cc. Start with sumColumn collapsed and write codex/reports/sumGrid.mapcalls.
+$map-calls Trace calls from sumGrid in demo/grid.cc. Save the call graph in codex/reports/.
 ```
 
 ```text
-$map-calls Trace calls from analyzeSignal in demo/signal_pipeline.cc. Start with updateStats collapsed and write codex/reports/analyzeSignal.mapcalls.
+$map-calls Trace calls from analyzeSignal in demo/signal_pipeline.cc. Save the call graph in codex/reports/.
 ```
 
 Start Codex in the repository root and enter either prompt above. Then open the repository root in VS Code and select the generated `.mapcalls` file in `codex/reports/`.
