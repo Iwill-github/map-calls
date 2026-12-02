@@ -5,6 +5,8 @@
 <h1 align="center">Map Calls — VS Code 交互式函数调用图</h1>
 
 <p align="center">
+<a href="https://github.com/Iwill-github/map-calls/releases/latest"><img src="https://img.shields.io/github/v/release/Iwill-github/map-calls?label=version&amp;color=blue" alt="最新发布版本" height="20" /></a>
+<a href="https://github.com/Iwill-github/map-calls/stargazers"><img src="https://img.shields.io/github/stars/Iwill-github/map-calls?label=Stars&amp;logo=github" alt="GitHub 星标数" height="20" /></a>
 <img src="assets/mit-license-badge.png" alt="MIT 许可证" width="90" />
 </p>
 

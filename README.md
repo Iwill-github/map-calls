@@ -5,6 +5,8 @@
 <h1 align="center">Map Calls — Interactive call graphs for VS Code</h1>
 
 <p align="center">
+<a href="https://github.com/Iwill-github/map-calls/releases/latest"><img src="https://img.shields.io/github/v/release/Iwill-github/map-calls?label=version&amp;color=blue" alt="Latest release version" height="20" /></a>
+<a href="https://github.com/Iwill-github/map-calls/stargazers"><img src="https://img.shields.io/github/stars/Iwill-github/map-calls?label=Stars&amp;logo=github" alt="GitHub stars" height="20" /></a>
 <img src="assets/mit-license-badge.png" alt="MIT License" width="90" />
 </p>
 
