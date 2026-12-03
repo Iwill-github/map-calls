@@ -2,6 +2,20 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "Map Calls v1",
   "type": "object",
+  "definitions": {
+    "point": {
+      "type": "object",
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" }
+      },
+      "required": ["x", "y"]
+    },
+    "color": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$"
+    }
+  },
   "properties": {
     "version": {
       "const": 1
@@ -69,6 +83,21 @@
           "description": {
             "type": "string"
           },
+          "appearance": {
+            "type": "object",
+            "properties": {
+              "x": { "type": "number" },
+              "y": { "type": "number" },
+              "width": { "type": "number", "exclusiveMinimum": 0 },
+              "height": { "type": "number", "exclusiveMinimum": 0 },
+              "background": { "$ref": "#/definitions/color" },
+              "text": { "$ref": "#/definitions/color" }
+            },
+            "dependencies": {
+              "x": ["y"],
+              "y": ["x"]
+            }
+          },
           "parameters": {
             "type": "array",
             "items": {
@@ -135,6 +164,10 @@
           },
           "label": {
             "type": "string"
+          },
+          "bendPoints": {
+            "type": "array",
+            "items": { "$ref": "#/definitions/point" }
           },
           "sites": {
             "type": "array",

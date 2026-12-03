@@ -5,7 +5,7 @@
 <h1 align="center">Map Calls — Interactive call graphs for VS Code</h1>
 
 <p align="center">
-<a href="https://github.com/Iwill-github/map-calls/releases/latest"><img src="https://img.shields.io/github/v/release/Iwill-github/map-calls?label=version&amp;color=blue" alt="Latest release version" height="20" /></a>
+<a href="https://github.com/Iwill-github/map-calls/releases/latest"><img src="https://img.shields.io/badge/version-0.1.2-blue" alt="Version 0.1.2" height="20" /></a>
 <a href="https://github.com/Iwill-github/map-calls/stargazers"><img src="https://img.shields.io/github/stars/Iwill-github/map-calls?label=Stars&amp;logo=github" alt="GitHub stars" height="20" /></a>
 <img src="assets/mit-license-badge.png" alt="MIT License" width="90" />
 </p>
@@ -46,10 +46,10 @@ Open an example graph in VS Code. [grid.mapcalls](demo/grid.mapcalls) · [signal
 
 ### VS Code extension
 
-Download `map-calls-0.1.1.vsix` into `vscode-extension/`, then run the following command from the repository root. For WSL or Remote SSH, use the integrated terminal of the connected window. [Latest release](https://github.com/Iwill-github/map-calls/releases/latest) · [Build from source](#build-from-source)
+Download `map-calls-0.1.2.vsix` into `vscode-extension/`, then run the following command from the repository root. For WSL or Remote SSH, use the integrated terminal of the connected window. [Latest release](https://github.com/Iwill-github/map-calls/releases/latest) · [Build from source](#build-from-source)
 
 ```sh
-code --install-extension ./vscode-extension/map-calls-0.1.1.vsix
+code --install-extension ./vscode-extension/map-calls-0.1.2.vsix
 ```
 
 In VS Code, you can also choose **Extensions → … → Install from VSIX…** and select the downloaded or built package.

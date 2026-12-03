@@ -81,6 +81,7 @@ svg#canvas {
   width: 100%;
   height: 100%;
   touch-action: none;
+  user-select: none;
   background: radial-gradient(#dedbe5 0.8px, transparent 1px) 0 0/18px 18px;
   cursor: grab;
 }
@@ -100,12 +101,56 @@ svg#canvas:active {
 .edge.unresolved {
   stroke-dasharray: 6 4;
 }
+.edge-group:hover .edge {
+  stroke: #55256e;
+  stroke-width: 3;
+  marker-end: url(#arrow-hover);
+}
 .edge-label {
   font: 12px system-ui;
   fill: #544a60;
   paint-order: stroke;
   stroke: #faf9fc;
   stroke-width: 4px;
+}
+.edge-handle {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 12px;
+  vector-effect: non-scaling-stroke;
+  pointer-events: stroke;
+}
+#canvas.editing .edge-handle {
+  stroke-width: 6px;
+  cursor: move;
+}
+#canvas.editing {
+  cursor: crosshair;
+}
+#canvas.editing .node {
+  cursor: move;
+}
+.resize-handle {
+  fill: #efe3f3;
+  stroke: #79568a;
+  cursor: nwse-resize;
+}
+.alignment-guides {
+  pointer-events: none;
+}
+.alignment-guides line {
+  stroke: #9b35bf;
+  stroke-width: 1.5px;
+  stroke-dasharray: 5 4;
+  vector-effect: non-scaling-stroke;
+}
+#selection-box {
+  fill: #79568a26;
+  stroke: #79568a;
+  pointer-events: none;
+}
+#selection-box[hidden] {
+  display: none;
 }
 .node {
   cursor: pointer;
@@ -129,10 +174,18 @@ svg#canvas:active {
   stroke-dasharray: 5 3;
 }
 .node:focus .card,
-.node.active .card,
-.node:hover .card {
+.node.active .card {
   stroke: #744487;
   stroke-width: 2.5;
+}
+.node.marked .card {
+  stroke: #79568a;
+  stroke-width: 3;
+}
+.node:hover .card {
+  stroke: #55256e;
+  stroke-width: 3.5;
+  filter: drop-shadow(0 0 3px #79568a66);
 }
 .node-name {
   font: 600 14px var(--vscode-editor-font-family, monospace);
@@ -141,6 +194,10 @@ svg#canvas:active {
 .node-sub {
   font: 11px system-ui;
   fill: #645c6e;
+}
+.node-description {
+  font: 11px var(--vscode-editor-font-family, monospace);
+  fill: #544a60;
 }
 .fold rect {
   fill: #f4f1f7;
@@ -159,6 +216,7 @@ svg#canvas:active {
 #popup { pointer-events: none; }
 #panel {
   pointer-events: auto;
+  user-select: text;
   cursor: auto;
   width: 100%;
   max-height: 100%;
@@ -270,11 +328,36 @@ footer {
 .settings-bar {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
   padding: 5px 18px;
   background: white;
   border-bottom: 1px solid #dedbe5;
   font-size: 12px;
+}
+.settings-bar label,
+#layout-tools:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+#layout-tools {
+  flex-wrap: wrap;
+}
+#layout-tools input {
+  width: 25px;
+  height: 24px;
+  padding: 0;
+  cursor: pointer;
+}
+#edit-layout[aria-pressed="true"] {
+  color: #583967;
+  background: #efe3f3;
+  border-color: #9570a2;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
 }
 .settings-bar select {
   font: inherit;

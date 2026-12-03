@@ -6,6 +6,7 @@ const {
   definitionUri,
   parseGraph,
   propertyEdits,
+  layoutEdits,
   layout,
 } = require("./graph");
 
@@ -38,6 +39,10 @@ function activate(context) {
         .replaceAll("@NONCE@", nonce)
         .replaceAll("@ORIGIN@", web.cspSource)
         .replaceAll(
+          "@NODE_SIZE@",
+          web.asWebviewUri(vscode.Uri.joinPath(media, "node-size.js")).toString(),
+        )
+        .replaceAll(
           "@CSS@",
           web.asWebviewUri(vscode.Uri.joinPath(media, "editor.css")).toString(),
         )
@@ -46,29 +51,48 @@ function activate(context) {
           web.asWebviewUri(vscode.Uri.joinPath(media, "editor.js")).toString(),
         );
 
-      let layoutKey, cachedScene;
-      function sceneFor(graph) {
+      let layoutKey, cachedScene, showDescription = false;
+      function sceneFor(graph, sizes) {
         const key = JSON.stringify([
-          graph.nodes.map((n) => [n.id, n.name]),
+          graph.nodes.map((n) => n.id),
+          sizes,
           graph.edges.map((e) => [e.from, e.to, e.label]),
         ]);
         if (key !== layoutKey) {
-          cachedScene = layout(graph);
+          cachedScene = layout(graph, showDescription, sizes).catch(error => {
+            if (layoutKey === key) layoutKey = undefined;
+            throw error;
+          });
           layoutKey = key;
         }
         return cachedScene;
       }
       const report = (type, err) =>
         web.postMessage({ type, message: err.message || String(err) });
+      let refreshCount = 0, measurement;
       async function refresh() {
+        const request = ++refreshCount;
         const version = doc.version;
+        measurement?.resolve();
         try {
           const graph = parseGraph(doc.getText());
-          const scene = await sceneFor(graph);
-          if (version === doc.version)
+          const response = new Promise(resolve => { measurement = { request, resolve }; });
+          const posted = await web.postMessage({ type: "measure", request, nodes: graph.nodes, showDescription });
+          if (!posted) return;
+          const sizes = await response;
+          if (request !== refreshCount || version !== doc.version) return;
+          if (!Array.isArray(sizes) || sizes.length !== graph.nodes.length || sizes.some(size =>
+            !Number.isFinite(size?.width) || size.width <= 0 ||
+            !Number.isFinite(size?.height) || size.height <= 0 ||
+            !Array.isArray(size?.description) || size.description.some(line => typeof line !== "string")
+          )) throw new Error("Invalid card measurements.");
+          const scene = await sceneFor(graph, sizes);
+          if (request === refreshCount && version === doc.version)
             await web.postMessage({ type: "graph", graph, scene, version });
         } catch (err) {
-          if (version === doc.version) await report("invalid", err);
+          if (request === refreshCount && version === doc.version) await report("invalid", err);
+        } finally {
+          if (measurement?.request === request) measurement = undefined;
         }
       }
 
@@ -83,29 +107,34 @@ function activate(context) {
       let saving = false;
       const messages = web.onDidReceiveMessage(async (m) => {
         try {
-          if (m.type === "ready") {
-          await sendPlacement();
-          return await refresh();
-        }
-        if (m.type === "placement" && ["right", "node"].includes(m.value)) {
-          const settings = config();
-          const current = settings.inspect("propertiesPosition");
-          const target = current?.workspaceValue !== undefined
-            ? vscode.ConfigurationTarget.Workspace : vscode.ConfigurationTarget.Global;
-          try {
-            await settings.update("propertiesPosition", m.value, target);
-          } finally { await sendPlacement(); }
-          return;
-        }
-          if (m.type === "save") {
+          if (m.type === "ready" || m.type === "description") {
+            showDescription = m.showDescription === true;
+            if (m.type === "ready") await sendPlacement();
+            return await refresh();
+          }
+          if (m.type === "measured") {
+            if (measurement?.request === m.request) measurement.resolve(m.sizes);
+            return;
+          }
+          if (m.type === "placement" && ["right", "node"].includes(m.value)) {
+            const settings = config();
+            const current = settings.inspect("propertiesPosition");
+            const target = current?.workspaceValue !== undefined
+              ? vscode.ConfigurationTarget.Workspace : vscode.ConfigurationTarget.Global;
+            try {
+              await settings.update("propertiesPosition", m.value, target);
+            } finally { await sendPlacement(); }
+            return;
+          }
+          if (m.type === "save" || m.type === "save-layout") {
             if (saving) throw new Error("A save is in progress.");
             if (doc.version !== m.version)
               throw new Error(
-                "The document changed. Reopen the properties to edit the current version.",
+                "The document changed. Apply your edit again to the current version.",
               );
             saving = true;
             try {
-              const edits = propertyEdits(
+              const edits = m.type === "save-layout" ? layoutEdits(doc.getText(), m.update) : propertyEdits(
                 doc.getText(),
                 m.id,
                 m.description,
@@ -129,7 +158,7 @@ function activate(context) {
               if (!(await doc.save()))
                 throw new Error("VS Code could not save the graph.");
               await refresh();
-              await web.postMessage({ type: "saved", id: m.id });
+              await web.postMessage({ type: "saved", id: m.id, layout: m.type === "save-layout" });
             } finally {
               saving = false;
             }
@@ -141,13 +170,17 @@ function activate(context) {
             if (node?.source) await openSource(doc.uri, node.source, graph.sourceBase);
           }
         } catch (err) {
-          await report("error", err);
+          await web.postMessage({
+            type: "error", message: err.message || String(err), layout: m.type === "save-layout",
+          });
         }
       });
       const changes = vscode.workspace.onDidChangeTextDocument((e) => {
         if (e.document === doc) void refresh();
       });
       panel.onDidDispose(() => {
+        refreshCount++;
+        measurement?.resolve();
         messages.dispose();
         preferences.dispose();
         changes.dispose();

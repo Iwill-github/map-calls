@@ -1,6 +1,7 @@
 "use strict";
 const ELK = require("elkjs/lib/elk.bundled.js");
-const { parseTree, findNodeAtLocation } = require("jsonc-parser");
+const { parseTree, findNodeAtLocation, modify, applyEdits } = require("jsonc-parser");
+const { textWidth, nodeSize } = require("./media/node-size");
 const elk = new ELK();
 
 function definitionUri(uriApi, graphUri, folderUri, source, sourceBase) {
@@ -15,6 +16,30 @@ function definitionUri(uriApi, graphUri, folderUri, source, sourceBase) {
 
 function expect(condition, message) {
   if (!condition) throw new Error(message);
+}
+
+function checkPoint(point) {
+  expect(Number.isFinite(point?.x) && Number.isFinite(point?.y), "Invalid layout coordinates.");
+}
+
+function checkAppearance(appearance) {
+  expect(appearance && typeof appearance === "object" && !Array.isArray(appearance),
+    "Invalid node appearance.");
+  if (appearance.x !== undefined || appearance.y !== undefined) checkPoint(appearance);
+  for (const dimension of ["width", "height"]) {
+    const value = appearance[dimension];
+    expect(value === undefined || (Number.isFinite(value) && value > 0), "Invalid node size.");
+  }
+  for (const key of ["background", "text"]) {
+    const value = appearance[key];
+    expect(value === undefined || (typeof value === "string" && /^#[0-9a-f]{6}$/i.test(value)),
+      "Invalid node color.");
+  }
+}
+
+function checkBends(bends) {
+  expect(Array.isArray(bends), "Invalid edge bend points.");
+  bends.forEach(checkPoint);
 }
 
 function checkLocation(source) {
@@ -50,6 +75,7 @@ function parseGraph(text) {
       "Missing or duplicate node ID: " + n.id,
     );
     ids.add(n.id);
+    if (n.appearance !== undefined) checkAppearance(n.appearance);
     expect(
       ["function", "decision", "note", "unresolved"].includes(n.kind) &&
         typeof n.name === "string" &&
@@ -88,6 +114,7 @@ function parseGraph(text) {
         "Invalid edge " + key,
       );
     if (e.sites) e.sites.forEach(checkLocation);
+    if (e.bendPoints !== undefined) checkBends(e.bendPoints);
   }
   return g;
 }
@@ -122,19 +149,56 @@ function propertyEdits(text, id, description, parameters) {
   return edits;
 }
 
-function textWidth(label) {
-  return Array.from(label).reduce(
-    (width, c) => width + (c.codePointAt(0) > 255 ? 14 : 8.5),
-    0,
-  );
+function layoutEdits(text, update) {
+  const graph = parseGraph(text);
+  let result = text;
+  function replace(path, value) {
+    result = applyEdits(result, modify(result, path, value, {
+      formattingOptions: { insertSpaces: true, tabSize: 2, eol: text.includes("\r\n") ? "\r\n" : "\n" },
+    }));
+  }
+  const indices = new Map(graph.nodes.map((n, index) => [n.id, index]));
+  function updateAppearance(id, appearance) {
+    const index = indices.get(id);
+    expect(index !== undefined, "Unknown node: " + id);
+    const previous = graph.nodes[index].appearance || {};
+    if (Object.keys(appearance).some(key => appearance[key] !== previous[key]))
+      replace(["nodes", index, "appearance"], { ...previous, ...appearance });
+  }
+  if (Array.isArray(update.ids)) {
+    const { ids, appearance } = update;
+    checkAppearance(appearance);
+    expect(ids.length > 0 && Object.keys(appearance).length > 0 &&
+      Object.keys(appearance).every(key => ["x", "y", "width", "height", "background", "text"].includes(key)),
+    "Invalid node appearance update.");
+    for (const id of new Set(ids)) updateAppearance(id, appearance);
+  } else if (Array.isArray(update.positions)) {
+    const { positions } = update;
+    expect(positions.length >= 2, "Select at least two nodes to align.");
+    const ids = new Set();
+    for (const position of positions) {
+      checkPoint(position);
+      const { id, x, y } = position;
+      expect(!ids.has(id), "Duplicate node: " + id);
+      ids.add(id);
+      updateAppearance(id, { x, y });
+    }
+  } else {
+    const { edge, bendPoints } = update;
+    expect(Number.isInteger(edge) && graph.edges[edge], "Unknown edge.");
+    checkBends(bendPoints);
+    replace(["edges", edge, "bendPoints"], bendPoints);
+  }
+  if (result === text) return [];
+  let offset = 0, suffix = 0;
+  while (text[offset] === result[offset]) offset++;
+  while (suffix < Math.min(text.length, result.length) - offset &&
+    text[text.length - suffix - 1] === result[result.length - suffix - 1]) suffix++;
+  return [{ offset, length: text.length - offset - suffix,
+    content: result.slice(offset, result.length - suffix) }];
 }
 
-async function layout(g) {
-  const nodes = g.nodes.map((n) => ({
-    id: "n:" + n.id,
-    width: Math.max(168, textWidth(n.name) + 68),
-    height: 60,
-  }));
+async function layout(g, showDescription = false, sizes = g.nodes.map(n => nodeSize(n, showDescription))) {
   const edges = g.edges.map((e, i) => ({
     id: "e:" + i,
     sources: ["n:" + e.from],
@@ -145,7 +209,12 @@ async function layout(g) {
   }));
   const scene = await elk.layout({
     id: "graph",
-    children: nodes,
+    children: g.nodes.map((node, index) => ({
+      id: "n:" + node.id,
+      width: sizes[index].width,
+      height: sizes[index].height,
+      layoutOptions: { "elk.alignment": "TOP" },
+    })),
     edges,
     layoutOptions: {
       "elk.algorithm": "layered",
@@ -161,11 +230,12 @@ async function layout(g) {
   return {
     width: scene.width,
     height: scene.height,
-    nodes: scene.children.map(({ x, y, width, height }) => ({
+    nodes: scene.children.map(({ x, y, width, height }, index) => ({
       x,
       y,
       width,
       height,
+      description: sizes[index].description,
     })),
     edges: scene.edges.map((e) => ({
       points: [
@@ -178,4 +248,4 @@ async function layout(g) {
   };
 }
 
-module.exports = { definitionUri, parseGraph, propertyEdits, layout };
+module.exports = { definitionUri, parseGraph, propertyEdits, layoutEdits, layout };

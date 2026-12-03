@@ -5,7 +5,7 @@
 <h1 align="center">Map Calls — VS Code 交互式函数调用图</h1>
 
 <p align="center">
-<a href="https://github.com/Iwill-github/map-calls/releases/latest"><img src="https://img.shields.io/github/v/release/Iwill-github/map-calls?label=version&amp;color=blue" alt="最新发布版本" height="20" /></a>
+<a href="https://github.com/Iwill-github/map-calls/releases/latest"><img src="https://img.shields.io/badge/version-0.1.2-blue" alt="版本 0.1.2" height="20" /></a>
 <a href="https://github.com/Iwill-github/map-calls/stargazers"><img src="https://img.shields.io/github/stars/Iwill-github/map-calls?label=Stars&amp;logo=github" alt="GitHub 星标数" height="20" /></a>
 <img src="assets/mit-license-badge.png" alt="MIT 许可证" width="90" />
 </p>
@@ -46,10 +46,10 @@ Map Calls 的 Codex 技能从源码追踪函数调用，生成 `.mapcalls` 文�
 
 ### VS Code 插件
 
-下载 `map-calls-0.1.1.vsix` 到 `vscode-extension/`，然后在本仓库根目录执行以下命令。使用 WSL 或 Remote SSH 时，请在对应窗口的集成终端中执行。 [最新发布版本](https://github.com/Iwill-github/map-calls/releases/latest) · [从源码构建](#从源码构建)
+下载 `map-calls-0.1.2.vsix` 到 `vscode-extension/`，然后在本仓库根目录执行以下命令。使用 WSL 或 Remote SSH 时，请在对应窗口的集成终端中执行。 [最新发布版本](https://github.com/Iwill-github/map-calls/releases/latest) · [从源码构建](#从源码构建)
 
 ```sh
-code --install-extension ./vscode-extension/map-calls-0.1.1.vsix
+code --install-extension ./vscode-extension/map-calls-0.1.2.vsix
 ```
 
 也可以在 VS Code 扩展视图中选择「… → 从 VSIX 安装」，然后选中已下载或构建的安装包。

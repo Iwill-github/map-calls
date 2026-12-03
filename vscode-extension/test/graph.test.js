@@ -3,7 +3,8 @@ const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const { parseGraph, propertyEdits, layout } = require("../graph");
+const { parseGraph, propertyEdits, layoutEdits, layout } = require("../graph");
+const { nodeSize } = require("../media/node-size");
 const root = path.join(__dirname, "../..");
 const fixtures = ["grid", "signal_pipeline"].map((name) =>
   path.join(root, "demo", name + ".mapcalls"),
@@ -97,6 +98,82 @@ test("edits touch only the chosen JSON strings and preserve extension fields", (
         ),
       /relative/,
     );
+  }
+});
+
+test("layout edits preserve graph connections and prior styles", () => {
+  let text = fs.readFileSync(fixtures[0], "utf8");
+  const before = parseGraph(text);
+  function save(update) {
+    for (const edit of layoutEdits(text, update))
+      text = text.slice(0, edit.offset) + edit.content + text.slice(edit.offset + edit.length);
+  }
+  save({ ids: ["api"], appearance: { x: -25, y: 10 } });
+  save({ ids: ["api"], appearance: { width: 320, height: 124 } });
+  save({ ids: ["api", "row"], appearance: { text: "#123456" } });
+  save({ edge: 0, bendPoints: [{ x: 33, y: 18 }] });
+  const updated = parseGraph(text);
+  assert.deepEqual(updated.nodes.find(n => n.id === "api").appearance,
+    { x: -25, y: 10, width: 320, height: 124, text: "#123456" });
+  assert.deepEqual(updated.nodes.find(n => n.id === "row").appearance, { text: "#123456" });
+  const { bendPoints, ...connection } = updated.edges[0];
+  assert.deepEqual(bendPoints, [{ x: 33, y: 18 }]);
+  assert.deepEqual(connection, before.edges[0]);
+  assert.throws(() => layoutEdits(text, { ids: ["missing"], appearance: { x: 0, y: 0 } }), /Unknown node/);
+  assert.throws(() => layoutEdits(text, { ids: ["api"], appearance: { background: "url(foo)" } }), /Invalid node color/);
+  assert.throws(() => layoutEdits(text, { ids: ["api"], appearance: { width: 0 } }), /Invalid node size/);
+  assert.throws(() => layoutEdits(text, { edge: 0, bendPoints: [{ x: Infinity, y: 0 }] }), /Invalid layout coordinates/);
+  save({ positions: [{ id: "api", x: -25, y: 100 }, { id: "row", x: 220, y: 100 }] });
+  const aligned = parseGraph(text);
+  assert.deepEqual(aligned.nodes.find(n => n.id === "api").appearance,
+    { x: -25, y: 100, width: 320, height: 124, text: "#123456" });
+  assert.deepEqual(aligned.nodes.find(n => n.id === "row").appearance,
+    { x: 220, y: 100, text: "#123456" });
+  assert.deepEqual(aligned.edges, updated.edges);
+  assert.throws(() => layoutEdits(text, { positions: [{ id: "api", x: 1, y: 2 }, { id: "api", x: 3, y: 4 }] }), /Duplicate node/);
+  assert.throws(() => layoutEdits(text, { positions: [{ id: "api", x: 1, y: 2 }, { id: "row", x: 3 }] }), /Invalid layout coordinates/);
+});
+
+test("Description widens a card before wrapping and growing vertically", () => {
+  const node = { name: "entry", description: "A function with a short description." };
+  assert.equal(nodeSize(node, false).width, 168);
+  const auto = nodeSize(node, true);
+  assert.ok(auto.width > 168 && auto.width < 360);
+  assert.deepEqual(auto.description, [node.description]);
+  const manual = nodeSize(node, true, { width: 180, height: 70 });
+  assert.equal(manual.width, 180);
+  assert.ok(manual.description.length > 1 && manual.height > auto.height);
+  const long = nodeSize({ ...node, description: node.description.repeat(4) }, true);
+  assert.equal(long.width, 360);
+  assert.ok(long.description.length > 1 && long.height > auto.height);
+
+  const paragraph = "Compute a multidimensional transform for every row.";
+  const measure = text => text.length * 6.65;
+  const widened = nodeSize({ ...node, description: paragraph }, true, undefined, measure);
+  assert.equal(widened.width, Math.ceil(measure(paragraph)) + 28);
+  assert.deepEqual(widened.description, [paragraph]);
+
+  const identifier = "multidimensionalTransform".repeat(4);
+  const word = nodeSize({ ...node, description: identifier }, true, { width: 200 }, measure);
+  assert.equal(word.width, Math.ceil(measure(identifier)) + 28);
+  assert.deepEqual(word.description, [identifier]);
+});
+
+test("cards in the same layer align at the top when descriptions have different heights", async () => {
+  const graph = parseGraph(fs.readFileSync(fixtures[0], "utf8"));
+  const row = graph.nodes.findIndex(node => node.id === "row");
+  const col = graph.nodes.findIndex(node => node.id === "col");
+  graph.nodes[row].description = "Short";
+  graph.nodes[col].description = "A longer first line.\nA second line.\nA third line.";
+  const scene = await layout(graph, true);
+  assert.notEqual(scene.nodes[row].height, scene.nodes[col].height);
+  assert.equal(scene.nodes[row].y, scene.nodes[col].y);
+  for (const index of [row, col]) {
+    const edge = graph.edges.findIndex(e => e.from === "axis" && e.to === graph.nodes[index].id);
+    const card = scene.nodes[index];
+    const { x, y } = scene.edges[edge].points.at(-1);
+    assert.equal(y, card.y);
+    assert.ok(x >= card.x && x <= card.x + card.width);
   }
 });
 

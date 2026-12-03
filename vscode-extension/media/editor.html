@@ -6,8 +6,36 @@
 <header><div><span class="brand">Map Calls</span><h1 id="title">Call graph</h1></div>
 <nav aria-label="Graph controls"><button id="minus" aria-label="Zoom out">−</button><button id="fit" title="Fit visible graph">Fit</button><button id="plus" aria-label="Zoom in">+</button></nav></header>
 <div class="settings-bar"><label for="placement">Properties position</label>
-<select id="placement"><option value="right">Right</option><option value="node">At node</option></select></div>
-<main><svg id="canvas" aria-label="Call graph" tabindex="0"><defs><marker id="arrow" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="9" refY="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#605974"/></marker></defs><g id="world"></g><foreignObject id="popup" width="0" height="0"><aside xmlns="http://www.w3.org/1999/xhtml" id="panel" hidden aria-label="Node properties"></aside></foreignObject></svg>
+<select id="placement"><option value="right">Right</option><option value="node">At node</option></select>
+<label><input type="checkbox" id="show-description"> Show Description</label>
+<button type="button" id="edit-layout" aria-pressed="false" title="Move or resize nodes, adjust lines, or select nodes.">Edit layout</button>
+<div id="layout-tools" hidden>
+  <select id="align-nodes" aria-label="Align selected nodes" disabled>
+    <option value="">Align nodes</option>
+    <optgroup label="Horizontal">
+      <option value="x-start">Align left</option>
+      <option value="x-center">Align horizontal centers</option>
+      <option value="x-end">Align right</option>
+    </optgroup>
+    <optgroup label="Vertical">
+      <option value="y-start">Align top</option>
+      <option value="y-center">Align vertical centers</option>
+      <option value="y-end">Align bottom</option>
+    </optgroup>
+  </select>
+  <input type="color" id="background-color" aria-label="Node background color" value="#ffffff">
+  <button type="button" id="apply-background">Set background</button>
+  <input type="color" id="text-color" aria-label="Node text color" value="#292638">
+  <button type="button" id="apply-text">Set text</button>
+</div></div>
+<main><svg id="canvas" aria-label="Call graph" tabindex="0">
+<defs>
+  <path id="arrowhead" d="M0 0 L10 5 L0 10 Z"/>
+  <marker id="arrow" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="9" refY="5" orient="auto-start-reverse"><use href="#arrowhead" fill="#605974"/></marker>
+  <marker id="arrow-hover" viewBox="0 0 10 10" markerWidth="5" markerHeight="5" refX="9" refY="5" orient="auto-start-reverse"><use href="#arrowhead" fill="#55256e"/></marker>
+</defs>
+<g id="world"></g><rect id="selection-box" hidden/><foreignObject id="popup" width="0" height="0"><aside xmlns="http://www.w3.org/1999/xhtml" id="panel" hidden aria-label="Node properties"></aside></foreignObject></svg>
 <div id="status" role="alert" hidden></div></main>
-<footer><span id="count"></span><span>Right-click for properties · Double-click to edit · Ctrl-click for source</span></footer>
+<footer><span id="count"></span><span id="interaction-help">Right-click for properties · Double-click to edit · Ctrl-click for source</span></footer>
+<script nonce="@NONCE@" src="@NODE_SIZE@"></script>
 <script nonce="@NONCE@" src="@JS@"></script></body></html>
